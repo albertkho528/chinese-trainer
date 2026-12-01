@@ -14,10 +14,10 @@ Use Node 24. Run `npm ci`, `npm test` and `npm run build`. For guest study, use 
 
 ## Production
 
-1. In a dedicated Supabase project, enable confirmed email/password accounts and configure the confirmation mail sender. Apply the numbered SQL files in `supabase/` in order.
+1. The production hostname is `chinese.albertkho.com`. In the dedicated Supabase project, set Auth Site URL to `https://chinese.albertkho.com`, enable confirmed email/password accounts and configure custom SMTP for public signup. The numbered SQL files in `supabase/` are applied in order.
 2. Bind the administrator to a confirmed account following [the classroom setup instructions](docs/classrooms.md). Student is the default role. Store deployment-specific identity information privately.
-3. Connect Cloudflare Workers Builds to this repository and branch `main`. Use `npm run build` for the build and `npx wrangler deploy` for deployment. Configure Worker variables `SUPABASE_URL` and `SUPABASE_ANON_KEY` with the project URL and the public publishable or anon key. The Worker forwards each signed-in user's session to the database.
-4. Open the deployed site in two browsers, sign in with separate accounts, accept a friend request and finish a match. Test a teacher promotion, class enrollment and reports with fresh student attempts.
+3. Connect Cloudflare Workers Builds to this repository and branch `main`. Use Node 24 and `npm test && npm run build` for the build, with `npx wrangler deploy` for deployment. Manage the custom hostname in the Worker’s Domains & Routes settings. Configure Worker variables `SUPABASE_URL` and `SUPABASE_ANON_KEY` with the project URL and the public publishable or anon key. The Worker forwards each signed-in user's session to the database.
+4. Confirm that `/api/status` returns `{"configured":true}` on the production hostname. Open the deployed site in two browsers, sign in with separate accounts, accept a friend request and finish a match. Test a teacher promotion, class enrollment and reports with fresh student attempts.
 
 ## Asset credits
 

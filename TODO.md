@@ -25,5 +25,8 @@
 - [ ] Trial practice recommendations with teachers. Reports use first attempts and require at least three distinct items per skill to identify a focus.
 
 ## Production
-- [ ] Apply the migrations and configure Supabase Auth and the Cloudflare Worker.
+- [x] Apply both production Supabase migrations and verify the private tables and authenticated RPC grants.
+- [x] Set the Supabase Auth Site URL to `https://chinese.albertkho.com`.
+- [ ] Configure custom SMTP and verify signup confirmation delivery to an address outside the Supabase team.
+- [ ] Deploy the Worker through Cloudflare Workers Builds, configure its Supabase bindings and activate `chinese.albertkho.com`.
 - [ ] Verify sign-in, live play, classroom roles and reports on the deployed domain.
