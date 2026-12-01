@@ -1,0 +1,25 @@
+.tone-panel{max-width:760px;margin:auto;padding:clamp(20px,4vw,42px);border:1px solid #d3dbd1;border-radius:24px;background:#fbfbf5;color:#183c31;box-sizing:border-box}
+.tone-panel h2{font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-.045em;margin:26px 0 16px}
+.tone-panel h3{font-size:clamp(21px,3vw,28px);margin:22px 0 4px;color:inherit}
+.tone-panel p{color:#465c50;line-height:1.55;margin:8px 0 16px}
+.tone-head,.tone-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tone-head span,.tone-meta{font-size:.9rem;color:#4b6256}
+.tone-meta{padding-bottom:14px;border-bottom:1px solid #d3dbd1}
+.tone-panel button{font:inherit;cursor:pointer;color:#204537;background:#fff;border:1px solid #aebeb2;border-radius:10px;padding:.58em .9em;min-height:44px;font-weight:650}
+.tone-panel button:focus-visible{outline:3px solid #b44719;outline-offset:3px}
+.tone-panel button:disabled{opacity:.6;cursor:default}
+.tone-panel .tone-listen,.tone-panel .tone-next,.tone-result button{background:#164537;color:#fff;border-color:#164537}
+.tone-chart{margin:20px 0 12px;padding:9px 12px 10px;border-radius:12px;background:#173e36;color:#d9ebcf;font:500 .8rem/1.2 system-ui;letter-spacing:.03em}
+.tone-chart span{display:block}
+.tone-chart svg{width:100%;height:clamp(120px,20vh,180px);display:block;touch-action:none;cursor:crosshair}
+.tone-grid{stroke:#426359;stroke-width:1;stroke-dasharray:3 6;fill:none}
+.tone-trace{fill:none;stroke:#f3bd69;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.tone-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tone-options button{display:grid;justify-items:center;gap:4px;padding:8px 3px}
+.tone-options svg{height:24px;width:28px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.tone-options .tone-answer{background:#dfedd6;border-color:#487f59;opacity:1}
+.tone-status{min-height:1.6em}
+.tone-result{padding:28px 0}
+.tone-result strong{display:block;font-size:clamp(40px,7vw,70px);line-height:1.1;letter-spacing:-.05em}
+.tone-panel [hidden]{display:none!important}
+@media(max-width:420px){.tone-options{grid-template-columns:repeat(2,minmax(0,1fr))}}

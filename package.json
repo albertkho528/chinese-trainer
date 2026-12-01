@@ -1,0 +1,16 @@
+{
+  "name": "chinese-trainer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test test/*.mjs test/*.js",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {"astro": "^7.4.13"},
+  "devDependencies": {"@electric-sql/pglite": "^0.3.15", "wrangler": "^4.169.0"}
+}
