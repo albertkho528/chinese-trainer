@@ -1,0 +1,28 @@
+Chinese Trainer audio credits
+
+First greeting (greeting.ogg)
+“Zh nǐ hǎo.ogg” (你好), Sjors Provoost, 15 February 2011.
+https://commons.wikimedia.org/wiki/File:Zh_n%C7%90_h%C7%8Eo.ogg
+https://creativecommons.org/licenses/by-sa/3.0/
+Original Ogg Vorbis recording, renamed only. Retrieved from the unchanged copy at
+https://github.com/heatwaveqc/D-s-Mandarin-Time/blob/main/assets/audio/nihao.ogg
+
+Tone Signal recordings (ma1–ma4, shi1–shi4, yi1–yi4)
+Spoken by Chen Wang 王琛. The embedded recording credits name Wang Chen,
+Hugo Lopez and Nicolas Vion. Copyright 2013, CC BY-SA 3.0.
+https://creativecommons.org/licenses/by-sa/3.0/
+Source: https://github.com/hugolpz/audio-cmn/tree/master/64k/syllabs
+Original filename pattern: cmn-{syllable}{tone}.mp3. Renamed only.
+
+Lesson recordings (word-1 through word-14)
+Spoken by Yue Tan. Shtooka Project, cmn-caen-tan collection.
+Hugo Lopez (curation, compression); Nicolas Vion (recording software).
+Source: https://github.com/hugolpz/audio-cmn/tree/master/64k/hsk
+Original filename pattern: cmn-{word}.mp3. Renamed only. CC BY-SA.
+Collection license notice: http://packs.shtooka.net/cmn-caen-tan/readme.txt
+https://creativecommons.org/licenses/by-sa/3.0/us/
+File-number order: 1 谢谢, 2 学生, 3 老师, 4 请问, 5 水, 6 茶, 7 米饭,
+8 两, 9 瓶, 10 学校, 11 教室, 12 书店, 13 左边, 14 右边.
+
+The feedback chimes are original synthesized sounds defined in audio.js.
+Additional pronunciation uses the device's Mandarin voice when available.
