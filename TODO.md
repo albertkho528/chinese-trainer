@@ -28,5 +28,5 @@
 - [x] Apply both production Supabase migrations and verify the private tables and authenticated RPC grants.
 - [x] Set the Supabase Auth Site URL to `https://chinese.albertkho.com`.
 - [ ] Configure custom SMTP and verify signup confirmation delivery to an address outside the Supabase team.
-- [ ] Deploy the Worker through Cloudflare Workers Builds, configure its Supabase bindings and activate `chinese.albertkho.com`.
+- [x] Deploy the Worker through Cloudflare Workers Builds, configure its Supabase bindings and attach `chinese.albertkho.com`.
 - [ ] Verify sign-in, live play, classroom roles and reports on the deployed domain.

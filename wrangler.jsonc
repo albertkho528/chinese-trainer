@@ -1,6 +1,8 @@
 {
   "name": "chinese-trainer",
   "keep_vars": true,
+  "workers_dev": false,
+  "preview_urls": false,
   "main": "worker/index.js",
   "compatibility_date": "2026-11-30",
   "assets": {"directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"]}
