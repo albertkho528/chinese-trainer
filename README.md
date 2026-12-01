@@ -15,12 +15,12 @@ Use Node 24. Run `npm ci`, `npm test` and `npm run build`. For guest study, use 
 ## Production
 
 1. In a dedicated Supabase project, enable confirmed email/password accounts and configure the confirmation mail sender. Apply the numbered SQL files in `supabase/` in order.
-2. Bind the administrator to a confirmed account following the classroom setup instructions. Student is the default role. Store deployment-specific identity information privately.
+2. Bind the administrator to a confirmed account following [the classroom setup instructions](docs/classrooms.md). Student is the default role. Store deployment-specific identity information privately.
 3. Connect Cloudflare Workers Builds to this repository and branch `main`. Use `npm run build` for the build and `npx wrangler deploy` for deployment. Configure Worker variables `SUPABASE_URL` and `SUPABASE_ANON_KEY` with the project URL and the public publishable or anon key. The Worker forwards each signed-in user's session to the database.
 4. Open the deployed site in two browsers, sign in with separate accounts, accept a friend request and finish a match. Test a teacher promotion, class enrollment and reports with fresh student attempts.
 
 ## Asset credits
 
-Campus, workshop and radio illustrations, UI icons and sound effects were drawn or synthesized for this project. The 27 bundled Mandarin recordings have individual attribution in [audio credits](public/audio/credits.txt). Third-party recordings retain their stated licenses. Original project material © 2026 Albert Kho. All rights reserved.
+Campus, workshop and radio illustrations, UI icons and sound effects were drawn or synthesized for this project. The bundled [Noto Sans CJK subset](public/fonts/LICENSE.txt) covers the course glyphs on devices without a Mandarin font. The 27 bundled Mandarin recordings have individual attribution in [audio credits](public/audio/credits.txt). Third-party recordings retain their stated licenses. Original project material © 2026 Albert Kho. All rights reserved.
 
 See [TODO.md](TODO.md) for tested milestones, production tasks and remaining course coverage.

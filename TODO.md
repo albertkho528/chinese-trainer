@@ -7,8 +7,8 @@
 
 ## Learning and live play
 - [x] Pass automated checks for the course, skill-specific review, HSK drills and solo games.
-- [ ] Verify two simultaneous players, the shared countdown, reload and final scores.
-- [ ] Verify the production build and responsive browser layouts.
+- [x] Verify two simultaneous players, the shared countdown, reload and final scores.
+- [x] Build the production site, package the Worker in a deployment dry run and check browser layouts at 390, 820 and 1440 px.
 
 ## Accounts and classrooms
 - [x] Implement administrator-only role changes and test private administrator binding to a verified account.
@@ -17,6 +17,7 @@
 - [x] Record signed-in first attempts, deduplicate retries and protect student data by classroom membership.
 - [x] Show strengths, weaknesses and actionable recommendations for each student and the class.
 - [x] Test revocation, member isolation and small or missing samples.
+- [x] Browser-test administrator promotion, teacher class creation, student enrollment, six reading attempts and the resulting roster and report.
 
 ## Pilot scope and revisions
 - [x] Ship three introductory units, 15 words and two six-question exam-style sections.
