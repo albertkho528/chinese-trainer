@@ -1,3 +1,4 @@
+import {updateState} from './study-state.js';
 // One UUID identifies one presentation; replaying a pending request cannot increase counts.
 const marker='ct.account.active.v1', prefix='ct.encounter.';
 let running;
@@ -46,6 +47,9 @@ async function drain(){
       if(!['practiceAnswer','encounter'].includes(action)){localStorage.removeItem(key);continue;}
       const r=await fetch('/api/'+action,{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
       if(!r.ok)return;
+      if(action==='practiceAnswer' && owner()===code){
+        updateState(state=>{const entry=state.review[payload.item+'/'+payload.skill];if(entry)entry.cloud=true;});
+      }
       localStorage.removeItem(key);
     }
   }

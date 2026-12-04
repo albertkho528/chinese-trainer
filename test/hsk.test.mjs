@@ -81,3 +81,11 @@ test('every arcade tier has enough distinct component and tone targets, and the 
     assert.equal(nextLesson(n,data,done).href,'#track/'+n+'/2');
   }
 });
+
+test('cloud review keeps legacy due items and accepts successful recalls from another device',async()=>{
+  const {reviewHistory}=await import('../public/hsk-practice.js');
+  const local={'word.1/meaning':{due:1},'word.2/pinyin':{due:2,cloud:true}};
+  const remote=[{item:'word.3',skill:'meaning',due:3}];
+  assert.deepEqual(Object.keys(reviewHistory(local,remote)),['word.1/meaning','word.3/meaning']);
+  assert.equal(reviewHistory(local,null),local);
+});

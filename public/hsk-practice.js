@@ -46,6 +46,14 @@ function nextRound(items,key,size){
 }
 const canon = text => text.normalize('NFC').toLowerCase().trim();
 function glosses(forms){return new Set(forms.flatMap(([,gs])=>gs.flatMap(g=>g.split(';').map(canon))))}
+export function reviewHistory(local,remoteDue){
+  if(remoteDue===null)return local;
+  // Earlier releases scheduled practice only on this device. Retain those items
+  // until the learner answers them and the server acknowledges the new schedule.
+  const review=Object.fromEntries(Object.entries(local).filter(([,entry])=>!entry?.cloud));
+  for(const row of remoteDue)review[row.item+'/'+row.skill]=row;
+  return review;
+}
 const wordId = text => 'word.'+[...text].map(c=>c.codePointAt(0).toString(16)).join('-');
 export function wordQuestion(word,skill,words){
   const [hanzi,forms]=word, [reading,meanings]=forms[0], meaning=meanings[0];
@@ -207,7 +215,7 @@ export function mountCatalog(root,route,params,onProgress){
     const due=[];
     if(!arcade){
       const state=readState(), now=Date.now();
-      const review=remoteDue===null?state.review:Object.fromEntries(remoteDue.map(r=>[r.item+'/'+r.skill,r]));
+      const review=reviewHistory(state.review,remoteDue);
       for(const word of words){
         const id=wordId(word[0]);
         for(const skill of ['pinyin','fromPinyin','meaning']){
