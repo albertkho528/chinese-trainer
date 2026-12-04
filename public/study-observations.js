@@ -1,5 +1,5 @@
 // Each batch is bound to the account that opened the practice session.
-const skills = new Set(['shape','meaning','sound','reading','listening','components','tones']);
+const skills = new Set(['shape','meaning','sound','reading','listening','components','tones','pinyin','fromPinyin','order']);
 function signedIn() {
   try { return Boolean(globalThis.localStorage?.getItem('ct.account.active.v1')); } catch { return false; }
 }

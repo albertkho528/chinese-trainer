@@ -38,6 +38,7 @@ export function mountStudy(root, mode='learn', options={}) {
   function course() {
     const overview=getStudyOverview();
     show(heading('HSK 1 · Foundations','Your learning path','Three short campus units introduce the words you’ll use to greet someone, order lunch, and find your way.')+
+      '<a class="duel" href="#track/1"><div><h3>HSK vocabulary &amp; sentence path</h3><p>Choose HSK 1–9 for pinyin, meanings and sentence building.</p></div></a>'+
       '<div class="st-units">'+overview.units.map(u=>'<button class="st-unit" data-unit="'+u.id+'"><span class="st-index">0'+u.number+'</span><span><small>'+u.landmark+'</small><strong>'+u.title+'</strong><span>'+u.subtitle+'</span></span><b>'+(u.completed?'Revisit':'Open')+' →</b></button>').join('')+'</div>');
     root.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>nav('lesson',{unitId:b.dataset.unit}));
   }
@@ -107,6 +108,7 @@ export function mountStudy(root, mode='learn', options={}) {
   function review(){
     const queue=reviewQueue().slice(0,10);
     show(heading('Spaced review','Review your words')+'<article class="st-card"><p class="st-kicker">Due this session</p><strong class="st-result">'+queue.length+'</strong><h2>'+(queue.length?'Skills to practice':'You’re all caught up')+'</h2><p>'+(queue.length?'Recall the words you’ve studied. Each skill has its own review schedule.':'Complete a lesson to schedule its words. Your first successful recall returns tomorrow.')+'</p>'+control(queue.length?'Start review':'Browse lessons','start')+'</article>');
+    root.querySelector('.study-view').insertAdjacentHTML('beforeend','<a class="duel" href="#track/1"><div><h3>HSK level review</h3><p>Choose your level to revisit due vocabulary and sentence patterns.</p></div></a>');
     bind(root,'start',()=>queue.length?(startEvidence(),quiz('Word review',queue.map(q=>questionFor(q.word,q.skill)),result=>{
       options.onProgress?.({type:'review'});recap('Review complete',result,'Your next review dates have been updated.','Back to review',review);
     })):nav('learn'));

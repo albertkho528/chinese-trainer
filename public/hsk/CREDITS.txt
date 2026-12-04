@@ -1,0 +1,9 @@
+Chinese Trainer vocabulary packs — HSK 3.0, 2021 grading standard
+Adapted from Complete HSK Vocabulary by Yanis Zafirópulos and contributors:
+https://github.com/drkameleon/complete-hsk-vocabulary/tree/7ac65bf1a6387d35f1ade478906172a19311c7f9
+The upstream MIT notice is in LICENSE.txt. HSK level tags derive from elkmovie/hsk30.
+Dictionary readings and glosses are derived from CC-CEDICT by MDBG and the CC-CEDICT community:
+https://cc-cedict.org/wiki/start
+These adapted dictionary data are available under CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/
+Changes: selected new-series level tags, grouped readings, added classroom glosses, prioritized readings and sorted packs by frequency. Sentence-order exercises are original Chinese Trainer content. Levels 7–9 share one vocabulary list.

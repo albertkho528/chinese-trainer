@@ -1,6 +1,7 @@
 const skillNames = {
   shape: 'Character recognition', sound: 'Character pronunciation', meaning: 'Word meanings',
   reading: 'Reading comprehension', listening: 'Listening comprehension',
+  pinyin: 'Hanzi to pinyin', fromPinyin: 'Pinyin to Hanzi', order: 'Sentence order',
   tones: 'Tone recognition', components: 'Character components',
 };
 const levels = {

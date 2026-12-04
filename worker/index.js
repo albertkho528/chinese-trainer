@@ -29,6 +29,24 @@ async function bodyOf(request){
 async function api(request,env,url) {
   const path=url.pathname.slice(5);
   const configured=Boolean(env.SUPABASE_URL && env.SUPABASE_ANON_KEY);
+  const level=/^hsk\/([1-7])$/.exec(path)?.[1];
+  if(level && request.method==='GET'){
+    if(configured){
+      try {
+        const endpoint=new URL('/rest/v1/ct_hsk_packs',env.SUPABASE_URL);
+        endpoint.search=new URLSearchParams({level:'eq.'+level,select:'pack,words,sentences',order:'pack.asc'});
+        const upstream=await fetch(endpoint,{headers:{apikey:env.SUPABASE_ANON_KEY}});
+        if(upstream.ok){
+          const packs=await upstream.json();
+          if(packs.length && packs.every((p,i)=>p.pack===i && p.words.length) && packs[0].sentences.length){
+            return Response.json({words:packs.flatMap(p=>p.words),sentences:packs[0].sentences},
+              {headers:{'cache-control':'public, max-age=3600','x-catalog-source':'database'}});
+          }
+        }
+      } catch { /* Use the published snapshot when the catalog is unavailable. */ }
+    }
+    return env.ASSETS.fetch(new Request(new URL('/hsk/'+level+'.json',url)));
+  }
   if(path==='status' && request.method==='GET')return reply({configured});
   if(request.method!=='POST')return reply({error:'Use POST.'},405);
   if(request.headers.get('origin')!==url.origin || !/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return reply({error:'Unsupported request.'},403);

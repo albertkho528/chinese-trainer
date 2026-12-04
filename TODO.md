@@ -12,7 +12,7 @@
 
 ## Accounts and classrooms
 - [x] Implement administrator-only role changes and test private administrator binding to a verified account.
-- [ ] Bind the intended verified administrator in the production database.
+- [x] Bind the intended verified administrator in the production database.
 - [x] Allow assigned teachers to create classrooms and students to join or leave.
 - [x] Record signed-in first attempts, deduplicate retries and protect student data by classroom membership.
 - [x] Show strengths, weaknesses and actionable recommendations for each student and the class.
@@ -21,6 +21,7 @@
 
 ## Pilot scope and revisions
 - [x] Ship three introductory units, 15 words and two six-question exam-style sections.
+- [x] Import and verify the HSK 3.0 vocabulary catalog, level-based solo games and 44 authored sentence-order exercises.
 - [ ] Author and validate the rest of Level 1 before labeling it a complete HSK course.
 - [ ] Trial practice recommendations with teachers. Reports use first attempts and require at least three distinct items per skill to identify a focus.
 

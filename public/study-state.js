@@ -39,12 +39,18 @@ export function reviewQueue(state=readState(),now=Date.now()) {
     return {word:words.find(w=>w.id===id),skill,due:value?.due};
   }).filter(q=>q.word && skills.includes(q.skill) && Number.isFinite(q.due) && q.due<=now).sort((a,b)=>a.due-b.due);
 }
+function isLessonId(id) {
+  return units.some(u=>u.id===id) || /^hsk\.[1-7]\.(grammar|[1-9]\d{0,2})$/.test(id);
+}
 export function getCompletedLessons() {
   const state=readState();
-  return Object.fromEntries(units.filter(u=>state.lessons[u.id]).map(u=>[u.id,true]));
+  return Object.fromEntries(Object.keys(state.lessons).filter(isLessonId).map(id=>[id,true]));
 }
 export function applyCompletedLessons(remote) {
   updateState(state=>{
+    for (const [id,done] of Object.entries(remote||{})) {
+      if(done===true && id.startsWith('hsk.') && isLessonId(id)) state.lessons[id] ||= {synced:true};
+    }
     for (const u of units) {
       if(remote?.[u.id]===true && !state.lessons[u.id]) {
         state.lessons[u.id]={synced:true};

@@ -11,6 +11,7 @@ export async function localBackend({ownerEmail}={}){
     grant usage on schema auth to authenticated;`);
   await db.exec(await readFile(new URL('../supabase/001_chinese_trainer.sql',import.meta.url),'utf8'));
   await db.exec(await readFile(new URL('../supabase/002_classrooms.sql',import.meta.url),'utf8'));
+  await db.exec(await readFile(new URL('../supabase/003_hsk_catalog.sql',import.meta.url),'utf8'));
   const users=new Map(), tokens=new Map(), refresh=new Map();
   const issue=user=>{
     const access_token=randomUUID(), refresh_token=randomUUID();tokens.set(access_token,user.id);refresh.set(refresh_token,user);

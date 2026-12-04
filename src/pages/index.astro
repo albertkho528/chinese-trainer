@@ -6,7 +6,7 @@ const links=[['home','Overview'],['learn','Learning path'],['review','Word revie
 <body><a class="skip" href="#content">Skip to content</a>
 <aside id="rail"><a href="#home" class="brand"><img src="/favicon.svg" width="43" height="43" alt=""/><span>Chinese Trainer<small lang="zh-CN">中文学习</small></span></a>
 <nav aria-label="Main navigation">{links.map(([key,title],i)=><>{[0,4,6].includes(i)&&<div class="navtitle">{i===0?'STUDY':i===4?'PLAY':'WORKSPACE'}</div>}<a data-nav={key} href={'#'+key}><i data-icon={key}></i>{title}</a></>)}</nav>
-<div class="tools"><button id="effects" type="button">Effects on</button><a href="/audio/credits.txt">Audio credits</a></div></aside>
+<div class="tools"><button id="effects" type="button">Effects on</button><a href="/audio/credits.txt">Audio credits</a><a href="/hsk/CREDITS.txt">Vocabulary credits</a></div></aside>
 <button id="scrim" aria-label="Close navigation" hidden></button>
 <div class="canvas"><header class="bar"><button id="menu" aria-controls="rail" aria-expanded="false" aria-label="Open navigation"><i data-icon="menu"></i></button><div>Workspace <span>/</span> <b id="location">Overview</b></div><a href="#account" aria-label="Open account"><i data-icon="account"></i></a></header>
 <main id="content" tabindex="-1"></main></div><script type="module" src="/app.js" is:inline></script></body></html>
