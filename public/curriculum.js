@@ -46,3 +46,16 @@ export const sections = {
     ['书店','Which place did you hear?','Bookshop','Dining hall','School','书店 (shūdiàn) is a bookshop.']
   ]
 };
+
+
+// The release snapshot works offline. Production refreshes the same course from Supabase.
+export function applyCampus(data){
+  if(!Array.isArray(data?.units)||!data.units.length||!data.sections?.reading?.length||!data.sections?.listening?.length)return;
+  // Legacy cards use HTML templates. Accept only plain course copy and stable route IDs.
+  const safe=value=>typeof value==='string'?!/[<>]/.test(value):
+    value && typeof value==='object'?Object.values(value).every(safe):true;
+  if(!safe(data)||!data.units.every(u=>/^[a-z0-9-]+$/.test(u.id)&&Array.isArray(u.items)&&u.items.length===5))return;
+  units.splice(0,units.length,...data.units);
+  words.splice(0,words.length,...units.flatMap(u=>u.items));
+  Object.assign(sections,data.sections);
+}

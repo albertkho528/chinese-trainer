@@ -1,5 +1,5 @@
 const classroomActions = new Set(['snapshot','setRole','create','join','leave','observe','report']);
-const actions = new Set(['snapshot','profile','sync','invite','accept','remove','challenge','room','ready','answer']);
+const actions = new Set(['snapshot','profile','sync','invite','accept','remove','challenge','room','ready','answer','encounter','collection','reviewDue','practiceAnswer','preferences']);
 function reply(data,status=200,cookies=[]) {
   const headers=new Headers({'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'});
   cookies.forEach(value=>headers.append('set-cookie',value));
@@ -29,6 +29,21 @@ async function bodyOf(request){
 async function api(request,env,url) {
   const path=url.pathname.slice(5);
   const configured=Boolean(env.SUPABASE_URL && env.SUPABASE_ANON_KEY);
+  const resource=/^resources\/(campus|components)$/.exec(path)?.[1];
+  if(resource && request.method==='GET'){
+    if(configured){
+      try{
+        const endpoint=new URL('/rest/v1/ct_resources',env.SUPABASE_URL);
+        endpoint.search=new URLSearchParams({name:'eq.'+resource,select:'content'});
+        const response=await fetch(endpoint,{headers:{apikey:env.SUPABASE_ANON_KEY}});
+        if(response.ok){
+          const [row]=await response.json();
+          if(row)return Response.json(row.content,{headers:{'cache-control':'public, max-age=3600','x-catalog-source':'database'}});
+        }
+      }catch{}
+    }
+    return env.ASSETS.fetch(new Request(new URL('/resources/'+resource+'.json',url)));
+  }
   const level=/^hsk\/([1-7])$/.exec(path)?.[1];
   if(level && request.method==='GET'){
     if(configured){

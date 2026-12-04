@@ -1,11 +1,11 @@
 ---
-const links=[['home','Overview'],['learn','Learning path'],['review','Word review'],['hsk','HSK practice'],['arcade','Arcade'],['live','Play a friend'],['classroom','Classroom'],['account','Account']];
+const links=[['home','Overview'],['learn','Learning path'],['review','Word review'],['arcade','Arcade'],['live','Play a friend'],['classroom','Classroom'],['account','Account']];
 ---
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#234a3c"/><meta name="application-version" content="0.1.0"/><meta name="description" content="Study simplified Mandarin, prepare for HSK and play live character games with friends."/><title>Chinese Trainer</title><link rel="icon" href="/favicon.svg"/><link rel="stylesheet" href="/base.css"/><link rel="stylesheet" href="/study.css"/></head>
 <body><a class="skip" href="#content">Skip to content</a>
 <aside id="rail"><a href="#home" class="brand"><img src="/favicon.svg" width="43" height="43" alt=""/><span>Chinese Trainer<small lang="zh-CN">中文学习</small></span></a>
-<nav aria-label="Main navigation">{links.map(([key,title],i)=><>{[0,4,6].includes(i)&&<div class="navtitle">{i===0?'STUDY':i===4?'PLAY':'WORKSPACE'}</div>}<a data-nav={key} href={'#'+key}><i data-icon={key}></i>{title}</a></>)}</nav>
+<nav aria-label="Main navigation">{links.map(([key,title],i)=><>{[0,3,5].includes(i)&&<div class="navtitle">{i===0?'STUDY':i===3?'PLAY':'WORKSPACE'}</div>}<a data-nav={key} href={'#'+key}><i data-icon={key}></i>{title}</a></>)}</nav>
 <div class="tools"><button id="effects" type="button">Effects on</button><a href="/audio/credits.txt">Audio credits</a><a href="/hsk/CREDITS.txt">Vocabulary credits</a></div></aside>
 <button id="scrim" aria-label="Close navigation" hidden></button>
 <div class="canvas"><header class="bar"><button id="menu" aria-controls="rail" aria-expanded="false" aria-label="Open navigation"><i data-icon="menu"></i></button><div>Workspace <span>/</span> <b id="location">Overview</b></div><a href="#account" aria-label="Open account"><i data-icon="account"></i></a></header>

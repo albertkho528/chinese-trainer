@@ -21,9 +21,11 @@
 
 ## Pilot scope and revisions
 - [x] Ship three introductory units, 15 words and two six-question exam-style sections.
-- [x] Import and verify the HSK 3.0 vocabulary catalog, level-based solo games and 44 authored sentence-order exercises.
+- [x] Import and verify the HSK 3.0 vocabulary catalog, level-based solo games and 128 sentence-order exercises.
 - [ ] Author and validate the rest of Level 1 before labeling it a complete HSK course.
 - [ ] Trial practice recommendations with teachers. Reports use first attempts and require at least three distinct items per skill to identify a focus.
+
+- [x] Unify learning and HSK practice, index arcade content by level, and record signed-in collections and reviews.
 
 ## Production
 - [x] Apply both production Supabase migrations and verify the private tables and authenticated RPC grants.

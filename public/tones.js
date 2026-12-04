@@ -1,4 +1,5 @@
-import {playClip, sfx, stopAudio} from './audio.js';
+import {encounter} from './collection.js';
+import {playClip, speak, sfx, stopAudio} from './audio.js';
 import {beginObservations} from './study-observations.js';
 
 const labels = ['Level', 'Rising', 'Dipping', 'Falling'];
@@ -14,7 +15,20 @@ function shuffled(items) {
   return items;
 }
 // Present all four tones at least once per session.
-export function toneDeck() {
+export function tonePool(words){
+  return words.flatMap(([word,forms])=>{
+    if([...word].length!==1 || new Set(forms.map(([p])=>p.toLowerCase())).size!==1)return [];
+    const reading=forms[0][0].toLowerCase(),nfd=reading.normalize('NFD');
+    const tone=['\u0304','\u0301','\u030c','\u0300'].findIndex(mark=>nfd.includes(mark))+1;
+    if(!tone || reading.includes(' '))return [];
+    return [{word,reading,tone,base:nfd.replace(/[\u0300\u0301\u0304\u030c]/g,'').normalize('NFC')}];
+  });
+}
+export function toneDeck(pool) {
+  if(pool?.length){
+    const all=shuffled([...pool]),first=[1,2,3,4].map(t=>all.find(w=>w.tone===t)).filter(Boolean);
+    return shuffled([...first,...all.filter(w=>!first.includes(w)).slice(0,6-first.length)]);
+  }
   const pots = [1,2,3,4].map(tone => shuffled(Object.keys(readings).map(base => ({base,tone}))));
   const first = pots.map(pot => pot.pop());
   return shuffled([...first,...shuffled(pots.flat()).slice(0,2)]);
@@ -35,9 +49,9 @@ export function classifyContour(points) {
   return null;
 }
 
-export function mountTones(container,{onExit,onComplete} = {}) {
+export function mountTones(container,{onExit,onComplete,pool,levelLabel} = {}) {
   let observations = beginObservations();
-  let deck = toneDeck();
+  let deck = toneDeck(pool);
   let round = 0;
   let score = 0;
   let heard = false;
@@ -53,7 +67,7 @@ export function mountTones(container,{onExit,onComplete} = {}) {
   const buttonRow = labels.map((label,i) => '<button type="button" data-number="'+(i+1)+'" data-action="tone-pick" disabled><svg aria-hidden="true" viewBox="0 0 28 25"><path d="'+curves[i]+'"/></svg>'+label+'</button>').join('');
   function render() {
     stopAudio(); heard = false; locked = false; pointer = null; trace = [];
-    const intro = '<section class="tone-panel"><header class="tone-head"><button type="button" data-action="tone-back">Back to Arcade</button><span>Listening practice</span></header><h2>Tone Signal</h2>';
+    const intro = '<section class="tone-panel"><header class="tone-head"><button type="button" data-action="tone-back">Back to Arcade</button><span>'+(levelLabel||'Basic')+' · Listening practice</span></header><h2>Tone Signal</h2>';
     if (round === deck.length) {
       container.innerHTML = intro+'<div class="tone-result"><p>Session complete</p><strong>'+score+' / '+deck.length+'</strong><p>Correct tone contours</p><button type="button" data-action="tone-replay">Play again</button></div></section>';
       return;
@@ -64,17 +78,18 @@ export function mountTones(container,{onExit,onComplete} = {}) {
   function answer(guess) {
     if (!heard || locked) return;
     if (guess === null) { status('Try a longer stroke from left to right, or choose a contour.'); return; }
-    const {base,tone} = deck[round];
+    const {base,tone,word,reading} = deck[round];
+    if(word)encounter('arcade',[word]);
     const correct = guess === tone;
     locked = true;
-    observations.record('tone.'+base+tone,'tones',correct);
+    observations.record('tone.'+(word?word.codePointAt(0).toString(16):base)+tone,'tones',correct);
     if (correct) score++;
     sfx(correct ? 'correct' : 'incorrect');
     container.querySelectorAll('[data-number]').forEach(el => {
       el.disabled = true;
       if (Number(el.dataset.number) === tone) el.classList.add('tone-answer');
     });
-    status((correct ? 'Correct. ' : 'The recording was ')+readings[base][tone-1]+' · '+labels[tone-1]+'. '+tips[tone-1]);
+    status((correct ? 'Correct. ' : 'The recording was ')+(word?word+' · '+reading:readings[base][tone-1])+' · '+labels[tone-1]+'. '+tips[tone-1]);
     const next = container.querySelector('.tone-next');
     next.hidden = false;
     if (round+1 === deck.length) next.textContent = 'See results';
@@ -86,13 +101,14 @@ export function mountTones(container,{onExit,onComplete} = {}) {
     switch (button.dataset.action) {
       case 'tone-back': stopAudio(); onExit?.(); break;
       case 'tone-listen': {
-        const {base,tone} = deck[round];
-        const ok = await playClip(base+tone);
+        const {base,tone,word,reading} = deck[round];
+        const recorded=Object.hasOwn(readings,base);
+        const ok=recorded?await playClip(base+tone):await speak(word);
         if (disposed || !container.contains(button)) return;
-        heard ||= ok;
+        heard ||= ok||Boolean(reading);
         if (!locked) {
           container.querySelectorAll('[data-number]').forEach(el => { el.disabled = !heard; });
-          status(ok ? 'Draw or choose the contour you heard.' : 'Audio could not start. Check your connection and try again.');
+          status(ok ? 'Draw or choose the contour you heard.' : reading?'Reading mode · '+reading+'. Choose the contour indicated by its tone mark.':'Audio could not start. Check your connection and try again.');
         }
         break;
       }
@@ -102,7 +118,7 @@ export function mountTones(container,{onExit,onComplete} = {}) {
         round++;
         if (round === deck.length) { void observations.flush(); sfx('complete'); onComplete?.({game:'tones',score,total:deck.length}); }
         render(); break;
-      case 'tone-replay': observations = beginObservations(); round = 0; score = 0; deck = toneDeck(); render(); break;
+      case 'tone-replay': observations = beginObservations(); round = 0; score = 0; deck = toneDeck(pool); render(); break;
     }
   }
   function draw(event) {

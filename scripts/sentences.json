@@ -1,59 +1,789 @@
 {
-"1":[
-["tea","I drink tea.","我|喝|茶","The person doing the action comes first, then the verb 喝, then the drink."],
-["student","Are you a student?","你|是|学生|吗","Keep statement order and add 吗 at the end for a yes-or-no question."],
-["water","I want two cups of water.","我|要|两|杯|水","Put the number and measure word together before the noun: 两杯水."],
-["school","The teacher is at school.","老师|在|学校","For someone's location, put 在 between the person and the place."],
-["book","This is my book.","这|是|我的|书","我的 comes before the noun it describes."],
-["negative","I do not eat meat.","我|不|吃|肉","不 goes immediately before the verb it negates."],
-["where","Where do you live?","你|住|在哪儿","The question phrase 在哪儿 follows 住 in the position where the answer would go."],
-["also","I also like apples.","我|也|喜欢|苹果","也 comes after the subject and before the verb."]
-],
-"2":[
-["yesterday","I bought a book yesterday.","我|昨天|买了|一本书","昨天 sets the time before 买了. It can also open the sentence.","昨天|我|买了|一本书"],
-["library","She reads in the library.","她|在图书馆|看|书","Place 在图书馆 before the action to say where it happens.","在图书馆|她|看|书"],
-["compare","Today is colder than yesterday.","今天|比|昨天|冷","Put the comparison after 比 and end with the adjective."],
-["already","He has already gone home.","他|已经|回家|了","已经 goes before the action. Final 了 marks the new situation."],
-["question","What do you want to eat?","你|想|吃|什么","什么 occupies the object slot after 吃."],
-["progress","My little sister is reading a book.","妹妹|正在|看|书","正在 goes immediately before the action in progress."]
-],
-"3":[
-["finish","I finished reading this book.","我|看完了|这本|书","The result 完 follows 看, and 了 follows the verb–result pair."],
-["bring","Please bring the book here.","请|把|书|拿过来","把 introduces the object before the verb and its direction."],
-["since","I have studied Chinese for three years.","我|学中文|已经|三年了","The duration follows the activity in this pattern."],
-["when","Call me when you arrive.","你|到了以后|给我|打电话","The time clause ends with 以后. 给我 comes before 打电话."],
-["more","He runs faster than I do.","他|比我|跑得|快","得 connects the action to its description.","他|跑得|比我|快"],
-["if","If it rains, we will stay home.","如果|下雨|我们|就待在家里","如果 introduces the condition. 就 links it to the result."]
-],
-"4":[
-["passive","The wind blew the door open.","门|被|风|吹开了","Start with the affected object, then 被, the cause and the result."],
-["although","Although it is raining, he still plans to go out.","虽然|在下雨|他|还是打算出门","虽然 introduces the obstacle and 还是 marks the decision despite it."],
-["only","Only after practice did I understand.","练习以后|我|才|明白","才 marks that understanding came only after the stated condition.","我|练习以后|才|明白"],
-["unless","Unless you explain, I will not understand.","除非|你解释|否则|我不会明白","除非 sets the condition. 否则 introduces the alternative outcome."],
-["more","The more I listen, the clearer it becomes.","我|越听|越|清楚","The first 越 introduces the changing action and the second its effect."],
-["during","She learned Chinese while working.","她|一边工作|一边|学中文","Pair 一边 with each simultaneous action."]
-],
-"5":[
-["impact","This change had an impact on the market.","这一变化|对市场|产生了|影响","对市场 identifies what is affected before 产生了影响."],
-["even","Even if we fail, we will keep trying.","即使|失败|我们|也会继续尝试","即使 introduces a hypothetical setback, followed by 也 in the result clause."],
-["source","The error arose from a misunderstanding.","这个错误|源于|一场|误会","源于 introduces the source. The measure phrase 一场 precedes 误会."],
-["instead","Instead of waiting, we might as well act now.","与其|等待|不如|现在行动","与其 introduces the less desirable option and 不如 the preferred one."],
-["limited","Our choices are limited by the budget.","我们的选择|受到|预算的|限制","受到 introduces the constraint. 预算的 modifies 限制."],
-["result","As experience grows, efficiency gradually improves.","随着|经验的积累|效率|逐渐提高","随着 introduces the ongoing change that accompanies the main result."]
-],
-"6":[
-["despite","Despite repeated setbacks, the team persisted.","尽管|屡遭挫折|团队|仍然坚持了下来","尽管 frames the adverse condition. 仍然 marks persistence."],
-["rather","He would rather start over than compromise.","他|宁可|从头开始|也不愿妥协","宁可 gives the preferred costly option before 也不愿."],
-["possible","Only by cooperating can we achieve our goal.","只有|通力合作|我们|才能实现目标","只有 introduces a necessary condition, paired with 才能."],
-["regard","She regards criticism as an opportunity to improve.","她|把批评|视为|改进的机会","把 marks the object, and 视为 introduces how she interprets it."],
-["through","The plan was approved after repeated discussion.","该方案|经过反复讨论|终于|获得通过","经过 introduces the process. 终于 marks its eventual outcome.","经过反复讨论|该方案|终于|获得通过"],
-["extent","The outcome depends largely on implementation.","结果|在很大程度上|取决于|执行情况","在很大程度上 qualifies the extent of dependence before 取决于."]
-],
-"7":[
-["premise","The argument rests on an unverified premise.","该论证|建立在|一个尚未证实的前提|之上","建立在 and 之上 enclose the premise on which the argument rests."],
-["deviation","A slight deviation can give rise to a chain reaction.","细微的偏差|也可能|引发|连锁反应","The subject identifies the cause. 也可能 qualifies the causal verb 引发."],
-["regardless","Regardless of the outcome, this question merits discussion.","无论|结果如何|这一问题|都值得探讨","无论 introduces an open condition, paired with 都 in the main clause."],
-["reason","The dispute persists because the criteria are ambiguous.","争议之所以持续|是因为|评判标准|含糊不清","之所以 marks the outcome to explain, and 是因为 introduces the reason."],
-["evidence","This inference has yet to be supported by empirical evidence.","这一推断|尚|有待|实证支持","尚 signals that the matter remains unresolved, and 有待 introduces what is needed."],
-["tradeoff","Decision makers have to weigh efficiency against fairness.","决策者|不得不|在效率与公平之间|作出权衡","在…之间 sets out the competing considerations before 作出权衡."]
-]}
+ "1": [
+  [
+   "tea",
+   "I drink tea.",
+   "我|喝|茶",
+   "The person doing the action comes first, then the verb 喝, then the drink."
+  ],
+  [
+   "student",
+   "Are you a student?",
+   "你|是|学生|吗",
+   "Keep statement order and add 吗 at the end for a yes-or-no question."
+  ],
+  [
+   "water",
+   "I want two cups of water.",
+   "我|要|两|杯|水",
+   "Put the number and measure word together before the noun: 两杯水."
+  ],
+  [
+   "school",
+   "The teacher is at school.",
+   "老师|在|学校",
+   "For someone's location, put 在 between the person and the place."
+  ],
+  [
+   "book",
+   "This is my book.",
+   "这|是|我的|书",
+   "我的 comes before the noun it describes."
+  ],
+  [
+   "negative",
+   "I do not eat meat.",
+   "我|不|吃|肉",
+   "不 goes immediately before the verb it negates."
+  ],
+  [
+   "where",
+   "Where do you live?",
+   "你|住|在哪儿",
+   "The question phrase 在哪儿 follows 住 in the position where the answer would go."
+  ],
+  [
+   "also",
+   "I also like apples.",
+   "我|也|喜欢|苹果",
+   "也 comes after the subject and before the verb."
+  ],
+  [
+   "have-v1",
+   "I have a book.",
+   "我|有|一本书",
+   "有 follows the owner. The thing they have comes last."
+  ],
+  [
+   "have-v2",
+   "I have a cat.",
+   "我|有|一只猫",
+   "有 follows the owner. The thing they have comes last."
+  ],
+  [
+   "have-v3",
+   "I have a younger brother.",
+   "我|有|一个弟弟",
+   "有 follows the owner. The thing they have comes last."
+  ],
+  [
+   "have-v4",
+   "I have a pen.",
+   "我|有|一支笔",
+   "有 follows the owner. The thing they have comes last."
+  ],
+  [
+   "whose-v1",
+   "Whose book is this?",
+   "这|是|谁的|书",
+   "谁的 replaces the owner and comes before the noun."
+  ],
+  [
+   "whose-v2",
+   "Whose phone is this?",
+   "这|是|谁的|手机",
+   "谁的 replaces the owner and comes before the noun."
+  ],
+  [
+   "whose-v3",
+   "Whose cup is this?",
+   "这|是|谁的|杯子",
+   "谁的 replaces the owner and comes before the noun."
+  ],
+  [
+   "whose-v4",
+   "Whose clothing is this?",
+   "这|是|谁的|衣服",
+   "谁的 replaces the owner and comes before the noun."
+  ],
+  [
+   "like-v1",
+   "My mother likes drinking tea.",
+   "我妈妈|喜欢|喝|茶",
+   "The subject comes first. 喜欢 takes the activity as its object."
+  ],
+  [
+   "like-v2",
+   "My mother likes reading books.",
+   "我妈妈|喜欢|看|书",
+   "The subject comes first. 喜欢 takes the activity as its object."
+  ],
+  [
+   "like-v3",
+   "My mother likes listening to songs.",
+   "我妈妈|喜欢|听|歌",
+   "The subject comes first. 喜欢 takes the activity as its object."
+  ],
+  [
+   "like-v4",
+   "My mother likes cooking.",
+   "我妈妈|喜欢|做|饭",
+   "The subject comes first. 喜欢 takes the activity as its object."
+  ]
+ ],
+ "2": [
+  [
+   "yesterday",
+   "I bought a book yesterday.",
+   "我|昨天|买了|一本书",
+   "昨天 sets the time before 买了. It can also open the sentence.",
+   "昨天|我|买了|一本书"
+  ],
+  [
+   "library",
+   "She reads in the library.",
+   "她|在图书馆|看|书",
+   "Place 在图书馆 before the action to say where it happens.",
+   "在图书馆|她|看|书"
+  ],
+  [
+   "compare",
+   "Today is colder than yesterday.",
+   "今天|比|昨天|冷",
+   "Put the comparison after 比 and end with the adjective."
+  ],
+  [
+   "already",
+   "He has already gone home.",
+   "他|已经|回家|了",
+   "已经 goes before the action. Final 了 marks the new situation."
+  ],
+  [
+   "question",
+   "What do you want to eat?",
+   "你|想|吃|什么",
+   "什么 occupies the object slot after 吃."
+  ],
+  [
+   "progress",
+   "My little sister is reading a book.",
+   "妹妹|正在|看|书",
+   "正在 goes immediately before the action in progress."
+  ],
+  [
+   "ever-v1",
+   "Have you ever been to Beijing?",
+   "你|去|过|北京|吗",
+   "过 follows the verb to ask about past experience. 吗 goes last."
+  ],
+  [
+   "ever-v2",
+   "Have you ever flown on a plane?",
+   "你|坐|过|飞机|吗",
+   "过 follows the verb to ask about past experience. 吗 goes last."
+  ],
+  [
+   "ever-v3",
+   "Have you ever eaten roast duck?",
+   "你|吃|过|烤鸭|吗",
+   "过 follows the verb to ask about past experience. 吗 goes last."
+  ],
+  [
+   "ever-v4",
+   "Have you ever studied Chinese?",
+   "你|学|过|汉语|吗",
+   "过 follows the verb to ask about past experience. 吗 goes last."
+  ],
+  [
+   "almost-v1",
+   "It is almost time to start class.",
+   "快|要|上课|了",
+   "快要 goes before the event. Final 了 signals an approaching change."
+  ],
+  [
+   "almost-v2",
+   "It is almost time to finish class.",
+   "快|要|下课|了",
+   "快要 goes before the event. Final 了 signals an approaching change."
+  ],
+  [
+   "almost-v3",
+   "It is almost time to eat.",
+   "快|要|开饭|了",
+   "快要 goes before the event. Final 了 signals an approaching change."
+  ],
+  [
+   "almost-v4",
+   "It is almost time to start the holiday.",
+   "快|要|放假|了",
+   "快要 goes before the event. Final 了 signals an approaching change."
+  ],
+  [
+   "after-v1",
+   "After class ended, I went home.",
+   "下课|以后|我|就回家了",
+   "以后 follows the earlier event. 就 connects it to what happened next."
+  ],
+  [
+   "after-v2",
+   "After eating, I went home.",
+   "吃饭|以后|我|就回家了",
+   "以后 follows the earlier event. 就 connects it to what happened next."
+  ],
+  [
+   "after-v3",
+   "After the meeting, I went home.",
+   "开会|以后|我|就回家了",
+   "以后 follows the earlier event. 就 connects it to what happened next."
+  ],
+  [
+   "after-v4",
+   "After shopping, I went home.",
+   "买东西|以后|我|就回家了",
+   "以后 follows the earlier event. 就 connects it to what happened next."
+  ]
+ ],
+ "3": [
+  [
+   "finish",
+   "I finished reading this book.",
+   "我|看完了|这本|书",
+   "The result 完 follows 看, and 了 follows the verb–result pair."
+  ],
+  [
+   "bring",
+   "Please bring the book here.",
+   "请|把|书|拿过来",
+   "把 introduces the object before the verb and its direction."
+  ],
+  [
+   "since",
+   "I have studied Chinese for three years.",
+   "我|学中文|已经|三年了",
+   "The duration follows the activity in this pattern."
+  ],
+  [
+   "when",
+   "Call me when you arrive.",
+   "你|到了以后|给我|打电话",
+   "The time clause ends with 以后. 给我 comes before 打电话."
+  ],
+  [
+   "more",
+   "He runs faster than I do.",
+   "他|比我|跑得|快",
+   "得 connects the action to its description.",
+   "他|跑得|比我|快"
+  ],
+  [
+   "if",
+   "If it rains, we will stay home.",
+   "如果|下雨|我们|就待在家里",
+   "如果 introduces the condition. 就 links it to the result."
+  ],
+  [
+   "never-v1",
+   "I have never traveled by boat.",
+   "我|从来|没有|坐过船",
+   "从来没有 appears before a verb marked with experiential 过."
+  ],
+  [
+   "never-v2",
+   "I have never been to Shanghai.",
+   "我|从来|没有|去过上海",
+   "从来没有 appears before a verb marked with experiential 过."
+  ],
+  [
+   "never-v3",
+   "I have never met him.",
+   "我|从来|没有|见过他",
+   "从来没有 appears before a verb marked with experiential 过."
+  ],
+  [
+   "never-v4",
+   "I have never ridden a horse.",
+   "我|从来|没有|骑过马",
+   "从来没有 appears before a verb marked with experiential 过."
+  ],
+  [
+   "result-v1",
+   "I finally understood what I heard.",
+   "我|终于|听懂|了",
+   "终于 comes before the action and its result. Final 了 marks completion."
+  ],
+  [
+   "result-v2",
+   "I finally finished writing.",
+   "我|终于|写完|了",
+   "终于 comes before the action and its result. Final 了 marks completion."
+  ],
+  [
+   "result-v3",
+   "I finally found a job.",
+   "我|终于|找到工作|了",
+   "终于 comes before the action and its result. Final 了 marks completion."
+  ],
+  [
+   "result-v4",
+   "I finally learned to swim.",
+   "我|终于|学会游泳|了",
+   "终于 comes before the action and its result. Final 了 marks completion."
+  ],
+  [
+   "give-v1",
+   "Please give the homework to the teacher.",
+   "请|把|作业|交给老师",
+   "把 introduces what is handed over. 交给老师 names the recipient."
+  ],
+  [
+   "give-v2",
+   "Please give the form to the teacher.",
+   "请|把|表格|交给老师",
+   "把 introduces what is handed over. 交给老师 names the recipient."
+  ],
+  [
+   "give-v3",
+   "Please give the exam paper to the teacher.",
+   "请|把|试卷|交给老师",
+   "把 introduces what is handed over. 交给老师 names the recipient."
+  ],
+  [
+   "give-v4",
+   "Please give the list to the teacher.",
+   "请|把|名单|交给老师",
+   "把 introduces what is handed over. 交给老师 names the recipient."
+  ]
+ ],
+ "4": [
+  [
+   "passive",
+   "The wind blew the door open.",
+   "门|被|风|吹开了",
+   "Start with the affected object, then 被, the cause and the result."
+  ],
+  [
+   "although",
+   "Although it is raining, he still plans to go out.",
+   "虽然|在下雨|他|还是打算出门",
+   "虽然 introduces the obstacle and 还是 marks the decision despite it."
+  ],
+  [
+   "only",
+   "Only after practice did I understand.",
+   "练习以后|我|才|明白",
+   "才 marks that understanding came only after the stated condition.",
+   "我|练习以后|才|明白"
+  ],
+  [
+   "unless",
+   "Unless you explain, I will not understand.",
+   "除非|你解释|否则|我不会明白",
+   "除非 sets the condition. 否则 introduces the alternative outcome."
+  ],
+  [
+   "more",
+   "The more I listen, the clearer it becomes.",
+   "我|越听|越|清楚",
+   "The first 越 introduces the changing action and the second its effect."
+  ],
+  [
+   "during",
+   "She learned Chinese while working.",
+   "她|一边工作|一边|学中文",
+   "Pair 一边 with each simultaneous action."
+  ],
+  [
+   "both-v1",
+   "She can both sing and dance.",
+   "她|既会|唱歌|也会跳舞",
+   "既 and 也 introduce parallel abilities. 会 precedes each activity."
+  ],
+  [
+   "both-v2",
+   "She can both play an instrument and dance.",
+   "她|既会|弹琴|也会跳舞",
+   "既 and 也 introduce parallel abilities. 会 precedes each activity."
+  ],
+  [
+   "both-v3",
+   "She can both paint and dance.",
+   "她|既会|画画|也会跳舞",
+   "既 and 也 introduce parallel abilities. 会 precedes each activity."
+  ],
+  [
+   "both-v4",
+   "She can both swim and dance.",
+   "她|既会|游泳|也会跳舞",
+   "既 and 也 introduce parallel abilities. 会 precedes each activity."
+  ],
+  [
+   "until-v1",
+   "It was only after the meeting ended that he left.",
+   "直到|会议结束|他|才离开",
+   "直到 sets a time boundary. 才 marks how late the departure was."
+  ],
+  [
+   "until-v2",
+   "It was only after the rain stopped that he left.",
+   "直到|雨停了|他|才离开",
+   "直到 sets a time boundary. 才 marks how late the departure was."
+  ],
+  [
+   "until-v3",
+   "It was only after everyone arrived that he left.",
+   "直到|大家到齐|他|才离开",
+   "直到 sets a time boundary. 才 marks how late the departure was."
+  ],
+  [
+   "until-v4",
+   "It was only after daybreak that he left.",
+   "直到|天亮|他|才离开",
+   "直到 sets a time boundary. 才 marks how late the departure was."
+  ],
+  [
+   "even-v1",
+   "Even the child knows this news.",
+   "连|孩子|都|知道这个消息",
+   "连 highlights an unexpected subject, and 都 goes before the verb."
+  ],
+  [
+   "even-v2",
+   "Even the neighbor knows this news.",
+   "连|邻居|都|知道这个消息",
+   "连 highlights an unexpected subject, and 都 goes before the verb."
+  ],
+  [
+   "even-v3",
+   "Even the new colleague knows this news.",
+   "连|新来的同事|都|知道这个消息",
+   "连 highlights an unexpected subject, and 都 goes before the verb."
+  ],
+  [
+   "even-v4",
+   "Even the guard at the entrance knows this news.",
+   "连|门口的保安|都|知道这个消息",
+   "连 highlights an unexpected subject, and 都 goes before the verb."
+  ]
+ ],
+ "5": [
+  [
+   "impact",
+   "This change had an impact on the market.",
+   "这一变化|对市场|产生了|影响",
+   "对市场 identifies what is affected before 产生了影响."
+  ],
+  [
+   "even",
+   "Even if we fail, we will keep trying.",
+   "即使|失败|我们|也会继续尝试",
+   "即使 introduces a hypothetical setback, followed by 也 in the result clause."
+  ],
+  [
+   "source",
+   "The error arose from a misunderstanding.",
+   "这个错误|源于|一场|误会",
+   "源于 introduces the source. The measure phrase 一场 precedes 误会."
+  ],
+  [
+   "instead",
+   "Instead of waiting, we might as well act now.",
+   "与其|等待|不如|现在行动",
+   "与其 introduces the less desirable option and 不如 the preferred one."
+  ],
+  [
+   "limited",
+   "Our choices are limited by the budget.",
+   "我们的选择|受到|预算的|限制",
+   "受到 introduces the constraint. 预算的 modifies 限制."
+  ],
+  [
+   "result",
+   "As experience grows, efficiency gradually improves.",
+   "随着|经验的积累|效率|逐渐提高",
+   "随着 introduces the ongoing change that accompanies the main result."
+  ],
+  [
+   "purpose-v1",
+   "To reduce costs, the team changed its plan.",
+   "为了|降低成本|团队|调整了计划",
+   "为了 introduces the purpose before the main clause."
+  ],
+  [
+   "purpose-v2",
+   "To save time, the team changed its plan.",
+   "为了|节省时间|团队|调整了计划",
+   "为了 introduces the purpose before the main clause."
+  ],
+  [
+   "purpose-v3",
+   "To ensure quality, the team changed its plan.",
+   "为了|保证质量|团队|调整了计划",
+   "为了 introduces the purpose before the main clause."
+  ],
+  [
+   "purpose-v4",
+   "To reduce waste, the team changed its plan.",
+   "为了|减少浪费|团队|调整了计划",
+   "为了 introduces the purpose before the main clause."
+  ],
+  [
+   "since-v1",
+   "Since time is limited, we should start early.",
+   "既然|时间有限|我们|就应该早点开始",
+   "既然 introduces an accepted fact. 就 connects it to the conclusion."
+  ],
+  [
+   "since-v2",
+   "Since the task is demanding, we should start early.",
+   "既然|任务很重|我们|就应该早点开始",
+   "既然 introduces an accepted fact. 就 connects it to the conclusion."
+  ],
+  [
+   "since-v3",
+   "Since the materials have arrived, we should start early.",
+   "既然|材料已经到齐|我们|就应该早点开始",
+   "既然 introduces an accepted fact. 就 connects it to the conclusion."
+  ],
+  [
+   "since-v4",
+   "Since everyone is ready, we should start early.",
+   "既然|大家都准备好了|我们|就应该早点开始",
+   "既然 introduces an accepted fact. 就 connects it to the conclusion."
+  ],
+  [
+   "make-v1",
+   "The new rules made travel more convenient.",
+   "新规定|使|出行|更加方便",
+   "使 introduces what is affected. The following phrase gives the result."
+  ],
+  [
+   "make-v2",
+   "The new rules made registration more convenient.",
+   "新规定|使|报名|更加方便",
+   "使 introduces what is affected. The following phrase gives the result."
+  ],
+  [
+   "make-v3",
+   "The new rules made shopping more convenient.",
+   "新规定|使|购物|更加方便",
+   "使 introduces what is affected. The following phrase gives the result."
+  ],
+  [
+   "make-v4",
+   "The new rules made completing formalities more convenient.",
+   "新规定|使|办手续|更加方便",
+   "使 introduces what is affected. The following phrase gives the result."
+  ]
+ ],
+ "6": [
+  [
+   "despite",
+   "Despite repeated setbacks, the team persisted.",
+   "尽管|屡遭挫折|团队|仍然坚持了下来",
+   "尽管 frames the adverse condition. 仍然 marks persistence."
+  ],
+  [
+   "rather",
+   "He would rather start over than compromise.",
+   "他|宁可|从头开始|也不愿妥协",
+   "宁可 gives the preferred costly option before 也不愿."
+  ],
+  [
+   "possible",
+   "Only by cooperating can we achieve our goal.",
+   "只有|通力合作|我们|才能实现目标",
+   "只有 introduces a necessary condition, paired with 才能."
+  ],
+  [
+   "regard",
+   "She regards criticism as an opportunity to improve.",
+   "她|把批评|视为|改进的机会",
+   "把 marks the object, and 视为 introduces how she interprets it."
+  ],
+  [
+   "through",
+   "The plan was approved after repeated discussion.",
+   "该方案|经过反复讨论|终于|获得通过",
+   "经过 introduces the process. 终于 marks its eventual outcome.",
+   "经过反复讨论|该方案|终于|获得通过"
+  ],
+  [
+   "extent",
+   "The outcome depends largely on implementation.",
+   "结果|在很大程度上|取决于|执行情况",
+   "在很大程度上 qualifies the extent of dependence before 取决于."
+  ],
+  [
+   "attribute-v1",
+   "They attributed the error to insufficient preparation.",
+   "他们|将|失误|归因于准备不足",
+   "将 introduces the outcome being explained. 归因于 names the cause."
+  ],
+  [
+   "attribute-v2",
+   "They attributed the delay to insufficient preparation.",
+   "他们|将|延期|归因于准备不足",
+   "将 introduces the outcome being explained. 归因于 names the cause."
+  ],
+  [
+   "attribute-v3",
+   "They attributed this failure to insufficient preparation.",
+   "他们|将|这次失败|归因于准备不足",
+   "将 introduces the outcome being explained. 归因于 names the cause."
+  ],
+  [
+   "attribute-v4",
+   "They attributed the early confusion to insufficient preparation.",
+   "他们|将|早期的混乱|归因于准备不足",
+   "将 introduces the outcome being explained. 归因于 names the cause."
+  ],
+  [
+   "rather-v1",
+   "Rather than jump to a conclusion, it is better to investigate first.",
+   "与其|仓促下结论|倒不如|先做调查",
+   "与其 introduces the less useful response. 倒不如 introduces the preferred action."
+  ],
+  [
+   "rather-v2",
+   "Rather than blame one another, it is better to investigate first.",
+   "与其|互相指责|倒不如|先做调查",
+   "与其 introduces the less useful response. 倒不如 introduces the preferred action."
+  ],
+  [
+   "rather-v3",
+   "Rather than guess blindly, it is better to investigate first.",
+   "与其|盲目猜测|倒不如|先做调查",
+   "与其 introduces the less useful response. 倒不如 introduces the preferred action."
+  ],
+  [
+   "rather-v4",
+   "Rather than argue endlessly, it is better to investigate first.",
+   "与其|争论不休|倒不如|先做调查",
+   "与其 introduces the less useful response. 倒不如 introduces the preferred action."
+  ],
+  [
+   "basis-v1",
+   "This decision was made on the basis of the survey findings.",
+   "这一决定|是|根据调查结果|作出的",
+   "是…的 emphasizes the basis of an already completed decision."
+  ],
+  [
+   "basis-v2",
+   "This decision was made on the basis of the available evidence.",
+   "这一决定|是|根据现有证据|作出的",
+   "是…的 emphasizes the basis of an already completed decision."
+  ],
+  [
+   "basis-v3",
+   "This decision was made on the basis of expert opinion.",
+   "这一决定|是|根据专家意见|作出的",
+   "是…的 emphasizes the basis of an already completed decision."
+  ],
+  [
+   "basis-v4",
+   "This decision was made on the basis of actual needs.",
+   "这一决定|是|根据实际需求|作出的",
+   "是…的 emphasizes the basis of an already completed decision."
+  ]
+ ],
+ "7": [
+  [
+   "premise",
+   "The argument rests on an unverified premise.",
+   "该论证|建立在|一个尚未证实的前提|之上",
+   "建立在 and 之上 enclose the premise on which the argument rests."
+  ],
+  [
+   "deviation",
+   "A slight deviation can give rise to a chain reaction.",
+   "细微的偏差|也可能|引发|连锁反应",
+   "The subject identifies the cause. 也可能 qualifies the causal verb 引发."
+  ],
+  [
+   "regardless",
+   "Regardless of the outcome, this question merits discussion.",
+   "无论|结果如何|这一问题|都值得探讨",
+   "无论 introduces an open condition, paired with 都 in the main clause."
+  ],
+  [
+   "reason",
+   "The dispute persists because the criteria are ambiguous.",
+   "争议之所以持续|是因为|评判标准|含糊不清",
+   "之所以 marks the outcome to explain, and 是因为 introduces the reason."
+  ],
+  [
+   "evidence",
+   "This inference has yet to be supported by empirical evidence.",
+   "这一推断|尚|有待|实证支持",
+   "尚 signals that the matter remains unresolved, and 有待 introduces what is needed."
+  ],
+  [
+   "tradeoff",
+   "Decision makers have to weigh efficiency against fairness.",
+   "决策者|不得不|在效率与公平之间|作出权衡",
+   "在…之间 sets out the competing considerations before 作出权衡."
+  ],
+  [
+   "condition-v1",
+   "The conclusion holds only if the assumptions remain unchanged.",
+   "该结论|只有在|假设不变的情况下|才成立",
+   "只有在…的情况下 encloses the necessary condition. 才 introduces what follows from it."
+  ],
+  [
+   "condition-v2",
+   "The conclusion holds only if the sample is representative.",
+   "该结论|只有在|样本具有代表性的情况下|才成立",
+   "只有在…的情况下 encloses the necessary condition. 才 introduces what follows from it."
+  ],
+  [
+   "condition-v3",
+   "The conclusion holds only if the error is controllable.",
+   "该结论|只有在|误差可控的情况下|才成立",
+   "只有在…的情况下 encloses the necessary condition. 才 introduces what follows from it."
+  ],
+  [
+   "condition-v4",
+   "The conclusion holds only if the evidence is sufficient.",
+   "该结论|只有在|证据充分的情况下|才成立",
+   "只有在…的情况下 encloses the necessary condition. 才 introduces what follows from it."
+  ],
+  [
+   "balance-v1",
+   "The policy aims to strike a balance between efficiency and fairness.",
+   "该政策|旨在|在效率与公平之间|取得平衡",
+   "旨在 introduces the aim. 在…之间 encloses the competing considerations."
+  ],
+  [
+   "balance-v2",
+   "The policy aims to strike a balance between growth and stability.",
+   "该政策|旨在|在增长与稳定之间|取得平衡",
+   "旨在 introduces the aim. 在…之间 encloses the competing considerations."
+  ],
+  [
+   "balance-v3",
+   "The policy aims to strike a balance between openness and security.",
+   "该政策|旨在|在开放与安全之间|取得平衡",
+   "旨在 introduces the aim. 在…之间 encloses the competing considerations."
+  ],
+  [
+   "balance-v4",
+   "The policy aims to strike a balance between innovation and oversight.",
+   "该政策|旨在|在创新与监管之间|取得平衡",
+   "旨在 introduces the aim. 在…之间 encloses the competing considerations."
+  ],
+  [
+   "cause-v1",
+   "The discrepancy stems largely from measurement error.",
+   "这一偏差|在很大程度上|源于|测量误差",
+   "在很大程度上 modifies 源于. The causal explanation follows the verb."
+  ],
+  [
+   "cause-v2",
+   "The discrepancy stems largely from sample selection.",
+   "这一偏差|在很大程度上|源于|样本选择",
+   "在很大程度上 modifies 源于. The causal explanation follows the verb."
+  ],
+  [
+   "cause-v3",
+   "The discrepancy stems largely from information asymmetry.",
+   "这一偏差|在很大程度上|源于|信息不对称",
+   "在很大程度上 modifies 源于. The causal explanation follows the verb."
+  ],
+  [
+   "cause-v4",
+   "The discrepancy stems largely from differences in definition.",
+   "这一偏差|在很大程度上|源于|定义上的分歧",
+   "在很大程度上 modifies 源于. The causal explanation follows the verb."
+  ]
+ ]
+}

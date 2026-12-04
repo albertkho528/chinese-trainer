@@ -27,7 +27,7 @@ test('all HSK packs contain distinct words and solvable shuffled sentences', asy
       }
     }
   }
-  assert.equal(total,44);
+  assert.equal(total,128);
 });
 
 test('questions disambiguate homophones, alternative readings and equivalent meanings',()=>{
@@ -60,4 +60,24 @@ test('public catalog route reads ordered database packs and falls back to the sn
   assert.deepEqual(await result.json(),{words:pack.words,sentences:pack.sentences});
   mock.mock.mockImplementation(async()=>new Response(null,{status:503}));
   assert.equal(await (await worker.fetch(request,env)).text(),'/hsk/2.json');
+});
+
+test('every arcade tier has enough distinct component and tone targets, and the path advances',async()=>{
+  const {catalogBoards}=await import('../public/workshop.js');
+  const {tonePool,toneDeck}=await import('../public/tones.js');
+  const {nextLesson}=await import('../public/hsk-practice.js');
+  const components=JSON.parse(await readFile(new URL('../public/resources/components.json',import.meta.url)));
+  for(let n=1;n<=7;n++){
+    const data=JSON.parse(await readFile(new URL('../public/hsk/'+n+'.json',import.meta.url)));
+    const boards=catalogBoards(data.words,components),tones=tonePool(data.words);
+    assert.ok(boards.length>=100 && tones.length>=100);
+    assert.ok(boards.every(b=>b.parts.length===2 && b.spares.length===2));
+    assert.equal(new Set(toneDeck(tones).map(w=>w.tone)).size,4);
+    const done={};
+    assert.equal(nextLesson(n,data,done).href,'#track/'+n+'/1');
+    done['hsk.'+n+'.1']=true;
+    assert.equal(nextLesson(n,data,done).href,'#track/'+n+'/grammar');
+    done['hsk.'+n+'.grammar']=true;
+    assert.equal(nextLesson(n,data,done).href,'#track/'+n+'/2');
+  }
 });

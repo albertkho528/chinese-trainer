@@ -17,7 +17,7 @@ The weekly friends leaderboard sums completed matches from Monday at 00:00 UTC. 
 
 ## Pilot traffic
 
-Static lessons and solo arcade rounds run in the browser. Cloud progress sync merges completed lesson IDs. Device-specific review history stays local. The live arena polls only while the room is visible. A player in a ready room makes about 20 reads/minute, and during the one-minute match roughly 34 reads plus up to six answer submissions. The lobby and completed matches generate no polling traffic. Lobby duration and concurrent matches affect usage. Watch Cloudflare requests and Supabase database egress on the pilot alongside any other projects sharing those free quotas.
+Static lessons and solo arcade rounds run in the browser. Cloud progress sync merges completed lesson IDs. HSK review schedules and encounters sync for signed-in accounts. The live arena polls only while the room is visible. A player in a ready room makes about 20 reads/minute, and during the one-minute match roughly 34 reads plus up to six answer submissions. The visible friend-duel lobby checks for incoming challenges about every 4.5 seconds. Completed matches stop room polling. Lobby duration and concurrent matches affect usage. Watch Cloudflare requests and Supabase database egress on the pilot alongside any other projects sharing those free quotas.
 
 ## Reproduce local QA
 

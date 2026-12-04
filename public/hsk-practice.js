@@ -1,3 +1,5 @@
+import {encounter,sentenceWords,saveReview,cloudDue} from './collection.js';
+import {selectedLevel,rememberLevel} from './resources.js';
 import {shuffle, readState, updateState, recordAnswer} from './study-state.js';
 import {beginObservations} from './study-observations.js';
 import {sfx} from './audio.js';
@@ -11,10 +13,12 @@ const drills = {
   meaning:['Hanzi → Meaning','Choose the meaning for this reading.'],
   order:['Sentence builder','Put the tiles in order to express the English sentence.']
 };
-const cache = new Map();
+const cache = new Map(), expires=new Map();
 const bags = new Map();
-function loadLevel(level){
-  if(!cache.has(level)){
+export function loadLevel(level){
+  if(!cache.has(level)||Date.now()>(expires.get(level)||0)){
+    expires.set(level,Date.now()+300000);
+    for(const key of bags.keys())if(key.startsWith(level+'.'))bags.delete(key);
     const request = async url => {
       const response = await fetch(url);
       if(!response.ok) throw Error('Catalog unavailable');
@@ -60,7 +64,7 @@ export function wordQuestion(word,skill,words){
     choices.push(choice);seen.add(canon(choice));
     if(choices.length===4)break;
   }
-  return {skill, id:wordId(hanzi),answer,
+  return {skill, id:wordId(hanzi),words:[hanzi],answer,
     prompt:skill==='fromPinyin'?reading:hanzi,context:skill==='meaning'?reading:meaning,
     choices:shuffle(choices),explanation:hanzi+' · '+reading+' · '+meaning};
 }
@@ -75,7 +79,7 @@ export function orderQuestion(level,[id,prompt,solution,explanation,...alternati
       [tiles[0],tiles[i]]=[tiles[i],tiles[0]];
     }
   }
-  return {skill:'order',id:'order.'+level+'.'+id,prompt,answer:answers[0],answers,tiles,explanation};
+  return {skill:'order',words:sentenceWords(solution.split('|')),id:'order.'+level+'.'+id,prompt,answer:answers[0],answers,tiles,explanation};
 }
 function el(tag,text,style){
   const node=document.createElement(tag);
@@ -89,12 +93,21 @@ function button(text,fn,style='st-quiet'){
 function link(text,href){
   const node=el('a',text,'st-quiet');node.href=href;return node;
 }
+export function nextLesson(level,data,done=readState().lessons){
+  const packs=Math.ceil(data.words.length/packSize);
+  for(let n=1;n<=packs;n++){
+    if(!done['hsk.'+level+'.'+n])return {label:'Continue · '+labels[level]+' vocabulary lesson '+n,href:'#track/'+level+'/'+n};
+    if(n===1&&!done['hsk.'+level+'.grammar'])return {label:'Continue · '+labels[level]+' sentence builder',href:'#track/'+level+'/grammar'};
+  }
+  return level<7?{label:'Start '+labels[level+1],href:'#track/'+(level+1)}:{label:'Practise the advanced level',href:'#track/7/practice'};
+}
 export function mountCatalog(root,route,params,onProgress){
-  const arcade=route==='wordgame',level=Number(params[0])||1;
+  const arcade=route==='wordgame',level=Number(params[0])||selectedLevel();
   const frame=el('section',undefined,'study-view');root.replaceChildren(frame);
   if(!Number.isInteger(level)||level<1||level>7){frame.append(link('Choose an HSK level','#track/1'));return;}
+  rememberLevel(level,arcade?'game':'study');
   let active=true, evidence;
-  const routeBase='#'+route+'/'+level;
+  const routeBase='#'+(arcade?'wordgame':'track')+'/'+level;
   const heading=title=>{
     const header=el('header',undefined,'st-heading');
     header.append(el('p',labels[level]+' · '+band(level),'st-kicker'),el('h1',title));
@@ -114,13 +127,15 @@ export function mountCatalog(root,route,params,onProgress){
     function draw(){
       heading(title);
       const q=questions[index],card=el('article',undefined,'st-card');
+      encounter(arcade?'arcade':'learning',q.words);
       frame.append(el('p','Question '+(index+1)+' of '+questions.length,'st-kicker'),card);
       card.append(el('p',drills[q.skill][1]),el('h2',q.prompt));
       let graded=false;
       function grade(right){
         if(graded)return;graded=true;
         card.querySelectorAll('button').forEach(b=>b.disabled=true);
-        if(!arcade)updateState(state=>recordAnswer(state,q.id,q.skill,right));
+        updateState(state=>recordAnswer(state,q.id,q.skill,right));
+        saveReview(level,q.id,q.skill,right,q.skill==='order'?null:q.words[0]);
         score+=Number(right);evidence.record(q.id,q.skill,right);sfx(right?'correct':'incorrect');
         const feedback=el('div',undefined,'st-feedback');feedback.setAttribute('role','status');
         feedback.append(el('strong',right?'Correct':'Answer · '+q.answer),el('p',q.explanation));
@@ -132,6 +147,10 @@ export function mountCatalog(root,route,params,onProgress){
           heading(lessonKey?(passed?'Lesson complete':'Keep practising'):'Round complete');
           const recap=el('article',undefined,'st-card');
           recap.append(el('h2',score+' / '+questions.length),el('p',lessonKey?'Score at least '+Math.ceil(.8*questions.length)+' of '+questions.length+' to complete this lesson.':'Correct on the first attempt.'));
+          if(passed && lessonKey){
+            const next=nextLesson(level,data);
+            recap.append(link(next.label,next.href));
+          }
           recap.append(link(arcade?'Choose a game':'Back to level',routeBase));
           if((arcade||!passed) && selectionIsReplayable())recap.append(button('Try again',()=>open(data)));
           frame.append(recap);
@@ -174,6 +193,12 @@ export function mountCatalog(root,route,params,onProgress){
     data=loaded;
     const {words,sentences}=data;
     const selection=params[1];
+    if(!arcade && selection==='mixed'){
+      const kinds=shuffle(['pinyin','meaning','fromPinyin']);
+      const questions=shuffle(words).slice(0,8).map((w,i)=>wordQuestion(w,kinds[i%3],words));
+      questions.push(...shuffle(sentences).slice(0,2).map(s=>orderQuestion(level,s)));
+      run(shuffle(questions),'HSK mixed practice');return;
+    }
     if(arcade && Object.hasOwn(drills,selection)){
       const pool=selection==='order'?sentences:words;
       const picked=nextRound(pool,level+'.'+selection,Math.min(10,pool.length));
@@ -182,15 +207,16 @@ export function mountCatalog(root,route,params,onProgress){
     const due=[];
     if(!arcade){
       const state=readState(), now=Date.now();
+      const review=remoteDue===null?state.review:Object.fromEntries(remoteDue.map(r=>[r.item+'/'+r.skill,r]));
       for(const word of words){
         const id=wordId(word[0]);
         for(const skill of ['pinyin','fromPinyin','meaning']){
-          const entry=state.review[id+'/'+skill];
+          const entry=review[id+'/'+skill];
           if(entry && entry.due<=now)due.push({word,skill,due:entry.due});
         }
       }
       for(const sentence of sentences){
-        const entry=state.review['order.'+level+'.'+sentence[0]+'/order'];
+        const entry=review['order.'+level+'.'+sentence[0]+'/order'];
         if(entry && entry.due<=now)due.push({sentence,due:entry.due});
       }
     }
@@ -200,7 +226,7 @@ export function mountCatalog(root,route,params,onProgress){
     }
     if(!arcade && selection==='grammar'){
       const first=sentences[0],card=el('article',undefined,'st-card');
-      heading('Sentence builder');
+      heading('Sentence builder');encounter('learning',sentenceWords(first[2].split('|')));
       card.append(el('p','Worked example','st-kicker'),el('h2',first[2].split('|').join(' · ')),el('p',first[1]),el('p',first[3]),
         button('Practise word order',()=>run(shuffle(sentences).map(s=>orderQuestion(level,s)),'Sentence builder','hsk.'+level+'.grammar'),'st-main'));
       frame.append(card);return;
@@ -208,7 +234,7 @@ export function mountCatalog(root,route,params,onProgress){
     const packs=Math.ceil(words.length/packSize);
     if(!arcade && /^\d+$/.test(selection) && +selection>0 && +selection<=packs){
       const start=(+selection-1)*packSize, pack=words.slice(start,start+packSize), title='Vocabulary lesson '+selection;
-      heading(title);
+      heading(title);encounter('learning',pack.map(w=>w[0]));
       const list=el('dl',undefined,'hsk-words st-card');
       for(const [word,forms] of pack){
         const term=el('dt',word);term.lang='zh-CN';
@@ -220,10 +246,16 @@ export function mountCatalog(root,route,params,onProgress){
       },'st-main');
       frame.append(el('p','Study the readings and meanings, then check recall in both directions.'),list,action);return;
     }
-    heading(arcade?'Choose a game':'HSK learning path');
+    heading(arcade?'Choose a game':'Learning desk');
+    const practice=selection==='practice';
+    if(!arcade){
+      const tabs=el('nav',undefined,'desk-tabs');tabs.setAttribute('aria-label','Study mode');
+      const pathTab=link('Learning path',routeBase),practiceTab=link('HSK practice',routeBase+'/practice');
+      (practice?practiceTab:pathTab).setAttribute('aria-current','page');tabs.append(pathTab,practiceTab);frame.append(tabs);
+    }
     const label=el('label','Practice level ','st-kicker'),select=el('select');
     labels.slice(1).forEach((name,i)=>{const option=el('option',name+' · '+band(i+1));option.value=i+1;select.append(option)});
-    select.value=level;select.onchange=()=>{location.hash=route+'/'+select.value};label.append(select);frame.append(label);
+    select.value=level;select.onchange=()=>{location.hash=(arcade?'wordgame':'track')+'/'+select.value+(practice?'/practice':'')};label.append(select);frame.append(label);
     const list=el('div',undefined,'st-units');
     const row=(title,detail,path,state)=>{
       const a=el('a',undefined,'hsk-row');a.href=routeBase+'/'+path;
@@ -231,8 +263,16 @@ export function mountCatalog(root,route,params,onProgress){
     };
     if(arcade){
       for(const [skill,[title,desc]] of Object.entries(drills))row(title,desc,skill,'Play');
+    }else if(practice){
+      row('Mixed HSK practice','Ten questions covering pinyin, meaning and sentence order.','mixed','Start');
+      row('Sentence builder','Practise the sentence patterns at this level.','grammar','Start');
+      if(due.length)row('Review missed and due items',due.length+' skills due.','review','Start');
+      if(level===1)list.append(link('Reading and listening sections','#exam'));
     }else{
       const done=readState().lessons;
+      const next=nextLesson(level,data);
+      frame.append(link(next.label,next.href));
+      if(level===1)list.append(link('Campus foundations · three guided units','#campus'));
       frame.append(el('p',words.length+' words · '+packs+' vocabulary lessons · '+sentences.length+' sentence patterns'));
       if(due.length)row('Review this level',due.length+' skills due for recall.','review','Start');
       row('Sentence builder','Study a worked example and arrange the tiles.','grammar',done['hsk.'+level+'.grammar']?'Completed':'Open');
@@ -246,14 +286,33 @@ export function mountCatalog(root,route,params,onProgress){
       if(page>1)pager.append(link('Previous lessons',routeBase+'/page-'+(page-1)));
       pager.append(el('span','Page '+page+' of '+pages));
       if(page<pages)pager.append(link('More lessons',routeBase+'/page-'+(page+1)));
-      frame.append(pager);
+      const search=el('input');search.type='search';search.placeholder='Find a word in '+labels[level];search.setAttribute('aria-label',search.placeholder);
+      const results=el('div',undefined,'st-units');
+      search.oninput=()=>{
+        results.replaceChildren();
+        const term=canon(search.value);if(!term)return;
+        let hits=0;
+        for(let i=0;i<words.length&&hits<12;i++){
+          const [w,forms]=words[i];
+          if(![w,forms[0][0],...forms[0][1]].some(t=>canon(t).includes(term)))continue;
+          const n=Math.floor(i/packSize)+1;
+          results.append(link(w+' · '+forms[0][0]+' · Lesson '+n,routeBase+'/'+n));hits++;
+        }
+        if(!hits)results.append(el('p','No matching words at this level.'));
+      };
+      frame.append(search,results,pager);
       for(let i=(page-1)*12;i<Math.min(packs,page*12);i++){
-        row('Vocabulary lesson '+(i+1),words.slice(i*packSize,i*packSize+4).map(w=>w[0]).join(' · '),i+1,done['hsk.'+level+'.'+(i+1)]?'Completed':'Open');
+        const sample=words.slice(i*packSize,i*packSize+3);
+        row('Lesson '+(i+1)+' · '+sample.map(w=>w[0]).join(' · '),sample.slice(0,2).map(w=>w[1][0][1][0]).join(' / '),i+1,done['hsk.'+level+'.'+(i+1)]?'Completed':'Open');
       }
     }
-    frame.append(list,link(arcade?'All arcade games':'Campus foundations',arcade?'#arcade':'#learn'));
+    frame.append(list);if(arcade)frame.append(link('All arcade games','#arcade'));
   }
-  loadLevel(level).then(result=>{if(active)open(result)}).catch(()=>{
+  let remoteDue=null;
+  const needsReview=!arcade && (!params[1]||['practice','review'].includes(params[1])||params[1].startsWith('page-'));
+  Promise.all([loadLevel(level),needsReview?cloudDue(level).catch(()=>null):null]).then(([result,review])=>{
+    if(active){remoteDue=review;open(result)}
+  }).catch(()=>{
     if(!active)return;loading.textContent='This level could not be loaded.';frame.append(button('Retry',()=>location.reload()));
   });
   return ()=>{active=false;void evidence?.flush()};

@@ -1,7 +1,10 @@
+import {useStudyProfile} from './study-state.js';
+import {flushCollection} from './collection.js';
+import {levelLabel,selectedLevel,applyLevels} from './resources.js';
 const SIGNED = 'ct.account.active.v1';
 function stored(key){try{return localStorage.getItem(key);}catch{return null;}}
 function save(key,value){try{if(value)localStorage.setItem(key,value);else localStorage.removeItem(key);}catch{/* Local storage can be disabled. */}}
-let session=Boolean(stored(SIGNED)), syncQueue=Promise.resolve();
+let verifiedCode=null,session=Boolean(stored(SIGNED)), syncQueue=Promise.resolve();
 async function api(path,data){
   const response=await fetch('/api/'+path,data===undefined?{cache:'no-store'}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
   const result=await response.json();
@@ -11,8 +14,12 @@ async function api(path,data){
 export function syncProgress(opts={}){
   syncQueue=syncQueue.catch(()=>{}).then(async()=>{
     if(!session||!opts.getProgress||!opts.applyProgress)return;
+    if(!verifiedCode||verifiedCode!==stored(SIGNED)){
+      const state=await api('snapshot',{});useStudyProfile(state.profile.code);verifiedCode=state.profile.code;save(SIGNED,verifiedCode);applyLevels(state.profile);
+    }
+    void flushCollection();
     const lessons=await opts.getProgress();
-    const merged=await api('sync',{lessons});await opts.applyProgress(merged);
+    const owner=stored(SIGNED),merged=await api('sync',{lessons,owner});if(owner===stored(SIGNED))await opts.applyProgress(merged);
   });
   return syncQueue;
 }
@@ -35,8 +42,9 @@ function mount(root,opts,live){
   styles();
   let alive=true, busy=false, signup=false, snapshot, room=null, pollTimer, clockTimer, serverOffset=0, lastRoomKey='';
   const wrapper=h('div',undefined,'ct-account'),header=h('header',undefined,'ct-heading'),status=h('p','','ct-status'),body=h('div',undefined,'ct-panels');
-  header.append(h('span',live?'LIVE ARCADE':'YOUR PROFILE','ct-label'),h('h1',live?'Play a friend':'Account'),h('p',live?'Build Hanzi together in a timed, head-to-head match.':'Your study progress, profile, and friends.'));
+  header.append(h('span',live?'LIVE ARCADE':'YOUR PROFILE','ct-label'),h('h1',live?'Play a friend':'Account'),h('p',live?'Choose a friend and race on the same HSK vocabulary deck.':'Your study progress, profile, and friends.'));
   status.setAttribute('role','status');wrapper.append(header,status,body);root.replaceChildren(wrapper);
+  let challengeLevel=opts.level||selectedLevel('game'),lobbyTimer;
   function message(text){if(alive)status.textContent=text;}
   async function task(work){
     if(busy||!alive)return;
@@ -50,7 +58,7 @@ function mount(root,opts,live){
   }
   function stopRoom(){clearTimeout(pollTimer);clearInterval(clockTimer);room=null;lastRoomKey='';}
   function auth(configured){
-    session=false;save(SIGNED,null);body.replaceChildren();
+    session=false;verifiedCode=null;useStudyProfile(null);save(SIGNED,null);body.replaceChildren();
     const summary=section('Device progress');const count=Object.keys(opts.getProgress?.()||{}).length;
     summary.append(h('strong',String(count),'ct-large'),h('p',count===1?'lesson completed':'lessons completed'));
     const box=section(configured?(signup?'Create an account':'Sign in'):'Cloud accounts',configured?'Use your email to sync lessons and play with friends.':'This installation currently saves learning progress on your device. The host can enable accounts and friend matches in its cloud settings.');
@@ -68,30 +76,39 @@ function mount(root,opts,live){
   }
   async function refresh(){
     const data=await api('snapshot',{});if(!alive)return;
-    snapshot=data;session=true;save(SIGNED,'yes');dashboard();
+    snapshot=data;session=true;if(verifiedCode!==data.profile.code)useStudyProfile(data.profile.code);verifiedCode=data.profile.code;save(SIGNED,data.profile.code);applyLevels(data.profile);dashboard();
   }
   async function change(action,data,note){await api(action,data);await refresh();message(note);}
   function dashboard(){
-    stopRoom();body.replaceChildren();
+    stopRoom();clearTimeout(lobbyTimer);body.replaceChildren();
     if(!live){
-      const prof=section(snapshot.profile.name);prof.append(h('p','Your friend code'),h('code',snapshot.profile.code,'ct-code'));
+      const role={admin:'Administrator',teacher:'Teacher',student:'Student'}[snapshot.profile.role]||'Student';
+      const prof=section(snapshot.profile.name==='Learner'?'Your profile':snapshot.profile.name);
+      prof.append(h('strong','Account role · '+role,'ct-label'));
+      if(role==='Administrator'){const manage=h('a','Manage classroom roles','ct-quiet');manage.href='#classroom';prof.append(manage);}
+      prof.append(h('p','Your friend code'),h('code',snapshot.profile.code,'ct-code'));
       const name=field('Display name','name','text','nickname');name.querySelector('input').value=snapshot.profile.name;name.querySelector('input').maxLength=32;
       form(prof,[name],'Save name',p=>change('profile',p,'Name saved.'));
       prof.append(btn('Sign out',()=>task(async()=>{await api('logout',{});auth(true);message('Signed out.');}),true));
       const progress=section('Device progress');progress.append(h('strong',String(Object.keys(opts.getProgress?.()||{}).length),'ct-large'),h('p','Completed lessons on this device'));
-      body.append(prof,progress);
+      const collection=section('Word collection','See how often you meet each word in lessons and games.');
+      collection.append(btn('Open collection',()=>task(()=>showCollection(0,''))));
+      body.append(prof,collection,progress);
     }
     const friends=section('Friends','Share your friend code to connect with a study partner.');
     if(live)friends.append(h('code',snapshot.profile.code,'ct-code'));
     form(friends,[field('Friend code','code')],'Invite',p=>change('invite',p,'Invitation sent.'));
+    const tier=h('label','Duel level '),select=h('select');
+    for(let n=1;n<=7;n++){const option=h('option',levelLabel(n));option.value=n;select.append(option);}
+    select.value=challengeLevel;select.onchange=()=>{challengeLevel=+select.value};tier.append(select);friends.append(tier);
     for(const f of snapshot.friends){
       const r=row(f.name,f.accepted?'Connected':f.outgoing?'Invitation sent':'Incoming invitation');
-      if(f.accepted)r.append(btn('Challenge',()=>task(async()=>{const s=await api('challenge',{code:f.code});enter(s); })));
+      if(f.accepted)r.append(btn('Challenge',()=>task(async()=>{const s=await api('challenge',{code:f.code,level:challengeLevel});enter(s); })));
       else if(!f.outgoing)r.append(btn('Accept',()=>task(()=>change('accept',{code:f.code},'Friend added.'))));
       r.append(btn(f.accepted?'Remove':f.outgoing?'Cancel':'Decline',()=>task(()=>change('remove',{code:f.code},'Friend list updated.')),true));friends.append(r);
     }
     friends.append(btn('Refresh friends',()=>task(refresh),true));
-    const rooms=section('Match rooms','Both players choose Ready. After a three-second countdown, you have one minute to solve six character puzzles.');
+    const rooms=section('Match rooms','Both players choose Ready. After a three-second countdown, you have one minute to match six words to their meanings and pinyin.');
     form(rooms,[field('Room code','code')],'Open room',async p=>enter(await api('room',p)));
     for(const g of snapshot.rooms){
       const r=row(g.opponent,'Room '+g.code+' · '+g.state);
@@ -100,6 +117,45 @@ function mount(root,opts,live){
     const board=section('Weekly leaderboard','Points from finished matches. The week begins Monday at 00:00 UTC.');
     for(const e of snapshot.board){const r=row(e.name,e.code===snapshot.profile.code?'You':null);r.prepend(h('b','#'+e.rank,'ct-rank'));r.append(h('span',e.points+' pts'));board.append(r);}
     body.append(friends,rooms,board);
+    if(live)watchLobby(rooms);
+  }
+  function watchLobby(panel){
+    clearTimeout(lobbyTimer);
+    lobbyTimer=setTimeout(async()=>{
+      if(!alive||room||!panel.isConnected)return;
+      if(!document.hidden && !busy){
+        try{
+          const fresh=await api('snapshot',{});
+          if(alive && !room && panel.isConnected){
+            for(const match of fresh.rooms.filter(r=>r.state==='lobby'&&!snapshot.rooms.some(prior=>prior.code===r.code))){
+              snapshot.rooms.push(match);
+              const item=row('Duel invitation from '+match.opponent,'Room '+match.code);
+              item.append(btn('Join duel',()=>task(async()=>enter(await api('room',{code:match.code})))));
+              panel.prepend(item);
+            }
+          }
+        }catch{}
+      }
+      if(alive && !room && panel.isConnected)watchLobby(panel);
+    },4500);
+  }
+  async function showCollection(page,search){
+    await flushCollection();
+    const data=await api('collection',{page,search});
+    if(!alive)return;
+    const box=section('Word collection',data.total+' distinct '+(data.total===1?'word':'words')+(search?' matching your search.':' encountered.'));
+    const filter=field('Search Hanzi, pinyin or meaning','search');
+    filter.querySelector('input').required=false;filter.querySelector('input').value=search;
+    form(box,[filter],'Search',v=>showCollection(0,v.search.trim()));
+    if(!data.rows.length)box.append(h('p',search?'No matching words.':'Open a lesson or play an arcade round to start your collection.'));
+    for(const w of data.rows){
+      const record=row(w.word+' · '+(w.pinyin||''),[w.meaning,w.recall||'Seen'].filter(Boolean).join(' · '));
+      record.append(h('small','Learning '+w.learning+' · Arcade '+w.arcade+(w.duels?' (including '+w.duels+' live)':'')));
+      box.append(record);
+    }
+    if(page>0)box.append(btn('Previous page',()=>task(()=>showCollection(page-1,search)),true));
+    if((page+1)*30<data.total)box.append(btn('Next page',()=>task(()=>showCollection(page+1,search)),true));
+    box.append(btn('Back to account',dashboard,true));body.replaceChildren(box);
   }
   function schedule(){
     clearTimeout(pollTimer);
@@ -147,7 +203,7 @@ function mount(root,opts,live){
     room=s;serverOffset=Date.parse(s.now)-Date.now();
     const key=[s.code,s.state,s.ready,s.opponentReady,s.score,s.opponentScore,s.index,s.opponentIndex].join('/');
     if(key===lastRoomKey){tick();return;}lastRoomKey=key;
-    body.replaceChildren();const box=section('Hanzi Showdown');box.classList.add('ct-arena');
+    body.replaceChildren();const box=section(s.level?levelLabel(s.level)+' · Vocabulary duel':'Hanzi Showdown');box.classList.add('ct-arena');
     const top=h('div',undefined,'ct-roomtop');top.append(h('code','ROOM '+s.code,'ct-code'),h('span',s.state,'ct-state'));
     box.append(top);
     const scores=h('div',undefined,'ct-scoreboard');
@@ -178,7 +234,7 @@ function mount(root,opts,live){
     if(!alive)return;if(!config.configured){auth(false);return;}
     try{await refresh();await syncProgress(opts);await resumeRoom();}catch(e){if(e.status===401)auth(true);else throw e;}
   });
-  return ()=>{alive=false;stopRoom();document.removeEventListener('visibilitychange',visibility);};
+  return ()=>{alive=false;clearTimeout(lobbyTimer);stopRoom();document.removeEventListener('visibilitychange',visibility);};
 }
 export function mountAccount(root,options={}){return mount(root,options,false);}
 export function mountLive(root,options={}){return mount(root,options,true);}

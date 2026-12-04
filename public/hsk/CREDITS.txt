@@ -7,3 +7,5 @@ https://cc-cedict.org/wiki/start
 These adapted dictionary data are available under CC BY-SA 4.0:
 https://creativecommons.org/licenses/by-sa/4.0/
 Changes: selected new-series level tags, grouped readings, added classroom glosses, prioritized readings and sorted packs by frequency. Sentence-order exercises are original Chinese Trainer content. Levels 7–9 share one vocabulary list.
+
+Hanzi Workshop component mapping in /resources/components.json is adapted from Make Me a Hanzi dictionary.txt (Unihan and CJKlib). Its license is LGPL-3.0-or-later. Source and modifications: scripts/workshop-data.py in the Chinese Trainer repository, https://github.com/skishore/makemeahanzi/tree/bddc96d41bef78427ed0e034e9f7e31d71fd1b92 . See /resources/COPYING.txt and /resources/LGPL.txt.

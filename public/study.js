@@ -1,3 +1,4 @@
+import {encounter,sentenceWords} from './collection.js';
 import { units, words, sections } from './curriculum.js';
 import { beginObservations } from './study-observations.js';
 import { speak, sfx } from './audio.js';
@@ -37,17 +38,17 @@ export function mountStudy(root, mode='learn', options={}) {
   const nav = (view,params={}) => options.onNavigate ? options.onNavigate(view,params) : mountStudy(root,view,{...options,...params});
   function course() {
     const overview=getStudyOverview();
-    show(heading('HSK 1 · Foundations','Your learning path','Three short campus units introduce the words you’ll use to greet someone, order lunch, and find your way.')+
-      '<a class="duel" href="#track/1"><div><h3>HSK vocabulary &amp; sentence path</h3><p>Choose HSK 1–9 for pinyin, meanings and sentence building.</p></div></a>'+
+    show(heading('HSK 1 · Foundations','Campus foundations','Three short campus units introduce the words you’ll use to greet someone, order lunch, and find your way.')+
       '<div class="st-units">'+overview.units.map(u=>'<button class="st-unit" data-unit="'+u.id+'"><span class="st-index">0'+u.number+'</span><span><small>'+u.landmark+'</small><strong>'+u.title+'</strong><span>'+u.subtitle+'</span></span><b>'+(u.completed?'Revisit':'Open')+' →</b></button>').join('')+'</div>');
     root.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>nav('lesson',{unitId:b.dataset.unit}));
   }
   function lesson() {
     startEvidence();
     const unit=units.find(u=>u.id===options.unitId)||getStudyOverview().nextUnit;
-    let i=0,pinyin=true;
+    let i=0,pinyin=true,lastCard=-1;
     function draw() {
       const w=unit.items[i];
+      if(lastCard!==i){encounter('learning',[w.text]);lastCard=i;}
       show(heading('HSK 1 · '+unit.landmark,unit.title)+progress(i+1,unit.items.length)+
         '<article class="st-card"><div class="st-study-pair"><div class="st-flash"><strong lang="zh-CN">'+w.text+'</strong>'+(pinyin?'<span>'+w.pinyin+'</span>':'')+'</div><div class="st-definition"><p class="st-kicker">Meaning</p><h2>'+w.meaning+'</h2><p>'+w.note+'</p><div class="st-tools">'+listen('Hear the word')+control(pinyin?'Hide pinyin':'Show pinyin','pinyin',true)+'</div></div></div>'+
         '<div class="st-example"><small>In a sentence</small><strong lang="zh-CN">'+w.sentence+'</strong>'+(pinyin?'<span>'+w.reading+'</span>':'')+'<p>'+w.translation+'</p></div></article>'+
@@ -75,6 +76,7 @@ export function mountStudy(root, mode='learn', options={}) {
     const missed=[];
     function draw(){
       const q=questions[i];
+      encounter('learning',q.word?[q.word.text]:sentenceWords(q.text||q.audio));
       show(heading(q.category,title)+progress(i+1,questions.length)+'<article class="st-card"><h2>'+q.prompt+'</h2>'+
         (q.text?'<p class="st-stimulus" lang="'+(q.skill==='shape'?'en':'zh-CN')+'">'+q.text+'</p>':'')+(q.audio?listen():'')+
         '<div class="st-choices">'+q.choices.map((v,j)=>'<button data-choice="'+j+'">'+v+'</button>').join('')+'</div><div class="st-feedback" role="status"></div></article>');
@@ -117,6 +119,7 @@ export function mountStudy(root, mode='learn', options={}) {
     const state=readState();
     show(heading('HSK 3.0 · Level 1','Exam practice','Original starter drills for selected reading and listening skills. Scores reflect this practice set only.')+
       '<div class="st-units">'+Object.keys(sections).map((s,i)=>'<button class="st-unit" data-section="'+s+'"><span class="st-index">0'+(i+1)+'</span><span><small>6 questions · Untimed</small><strong>'+(i?'Listening':'Reading')+'</strong><span>'+(state.exams[s]?'Latest score: '+Number(state.exams[s].correct)+'/6':i?'Recognize words from audio.':'Read a sentence and identify the details.')+'</span></span><b>Start →</b></button>').join('')+'</div>');
+    root.querySelector('.study-view').insertAdjacentHTML('beforeend','<a class="st-quiet" href="#track/1/practice">Back to HSK practice</a>');
     root.querySelectorAll('[data-section]').forEach(b=>b.onclick=()=>{
       const s=b.dataset.section;
       startEvidence();

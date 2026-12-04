@@ -1,16 +1,18 @@
 # Chinese Trainer
 
-A Mandarin study desk for desktop, tablet and phone. Three campus units introduce 15 words. The HSK 3.0 vocabulary path adds 10,969 entries across 689 lessons and 44 original word-order exercises. Levels 7–9 share one list. Students can revisit words by skill, practise HSK-style reading and listening, build characters in Hanzi Workshop, or trace pitches in Tone Signal.
+A Mandarin study desk for desktop, tablet and phone. Three campus units introduce 15 words. The HSK 3.0 vocabulary path adds 10,969 entries across 689 lessons and 128 original word-order exercises. Levels 7–9 share one list. Students can revisit words by skill, practise HSK-style reading and listening, build characters in Hanzi Workshop, or trace pitches in Tone Signal.
 
 ## HSK curriculum and arcade
 
-Choose a level in Learning path to study up to 16 words at a time. Skills checks alternate between reading pinyin, recognizing Hanzi and recalling meanings. Sentence Builder teaches one worked example before a tile-based practice round. Lessons pass at 80%. Completion syncs to a signed-in account; due dates for missed and successful recalls stay on the device. Arcade offers each skill independently at the selected level.
+Choose a level in Learning path to study up to 16 words at a time. Skills checks alternate between reading pinyin, recognizing Hanzi and recalling meanings. Sentence Builder teaches one worked example before a tile-based practice round. Lessons pass at 80%. Completion syncs to a signed-in account; signed-in HSK reviews and word encounters also sync. Guests keep their review schedule on the device. Arcade offers each skill independently at the selected level.
 
-The catalog uses the upstream `new` level tags for the 2021 HSK 3.0 standard. Sentence levels are editorial practice recommendations. Vocabulary attribution is in [the data credits](public/hsk/CREDITS.txt). To reproduce the snapshot run `python scripts/build-hsk.py`. After migration 003, run `python scripts/seed-hsk.py LEVEL` for each level 1–7 and execute the emitted SQL against the project. The Worker serves read-only catalog packs from Supabase and falls back to the bundled snapshot.
+The catalog uses the upstream `new` level tags for the 2021 HSK 3.0 standard. Sentence levels are editorial practice recommendations. Vocabulary attribution is in [the data credits](public/hsk/CREDITS.txt). To reproduce the snapshot run `python scripts/build-hsk.py`. After the numbered migrations, run `python scripts/seed-hsk.py LEVEL` for each level 1–7 and execute the emitted SQL against the project. The Worker serves read-only catalog packs from Supabase and falls back to the bundled snapshot.
+
+Account shows the verified classroom role and a searchable word collection. Encounters are grouped by learning and arcade, including scored live rounds. [Contributor guide](CONTRIBUTING.md)
 
 ## Live play and classrooms
 
-Friends share a player ID, accept an invitation and open a Hanzi Showdown room. Both players press Ready, then race on the same six character questions for one minute. The server keeps the clock, grades answers and stores progress through a reload. The weekly leaderboard counts completed duels. Visible match rooms refresh opponent state roughly every two seconds.
+Friends share a player ID, accept an invitation and open a Hanzi Showdown room. Both players press Ready, then race on the same six HSK vocabulary questions at the host’s selected level for one minute. The server keeps the clock, grades answers and stores progress through a reload. The weekly leaderboard counts completed duels. Visible match rooms refresh opponent state roughly every two seconds.
 
 The administrator assigns teacher roles. Teachers create classrooms, share join codes and see practice accuracy and teaching suggestions for current members. The reports describe first attempts completed during enrollment. They show the number of questions behind each percentage. Guest practice stays on the device.
 
