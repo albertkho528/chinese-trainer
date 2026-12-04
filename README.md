@@ -32,3 +32,7 @@ Use Node 24. Run `npm ci`, `npm test` and `npm run build`. For guest study, use 
 Campus, workshop and radio illustrations, UI icons and sound effects were drawn or synthesized for this project. The bundled [Noto Sans CJK subset](public/fonts/LICENSE.txt) covers the course glyphs on devices without a Mandarin font. The 27 bundled Mandarin recordings have individual attribution in [audio credits](public/audio/credits.txt). Third-party recordings retain their stated licenses. Original project material © 2026 Albert Kho. All rights reserved.
 
 See [TODO.md](TODO.md) for tested milestones, production tasks and remaining course coverage.
+
+## Repository maintenance
+
+[Security policy](SECURITY.md) · [Changelog](CHANGELOG.md) · [Rights and licensing](LICENSE)
